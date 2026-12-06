@@ -2,7 +2,7 @@
   "nav": {
     "home": "Trang chủ",
     "list100": "Danh sách 100",
-    "apps": "Dự án phụ",
+    "apps": "Dự án",
     "career": "Sự nghiệp"
   },
   "footer": {
@@ -16,20 +16,20 @@
     "clickToGoHome": "Nhấn vào đây để quay về Trang chủ"
   },
   "home": {
-    "intro1": "Rodo là kỹ sư phần mềm và dữ liệu ở Brisbane. Ban ngày, anh di cư các ODI pipeline 20 năm tuổi sang Azure và giữ cho hơn 20 dịch vụ kết nối luôn hoạt động tại Griffith University, phục vụ hơn 50.000 sinh viên và nhân viên. May mắn là anh là phù thủy trong khoản <agentsLink>tận dụng LLM agent</agentsLink> để lo phần lớn mấy việc nhàm chán.",
-    "intro2": "Ban đêm, anh học Honours ngành khoa học máy tính và nghiên cứu hệ thống bộ nhớ cho LLM. Tham vọng hơn, LLM native tiếng Việt là thứ anh đang nhắm tới tiếp theo. Trong khoảng 100.000 paper AI xuất bản năm 2026, anh đóng góp <oneLink>một</oneLink> và đã trình bày tại ICKG 2026 ở Thẩm Dương, Trung Quốc.",
+    "intro1": "Rodo là kỹ sư phần mềm và dữ liệu ở Brisbane. Ban ngày, anh migrate các ODI pipeline 20 năm tuổi sang Azure và giữ hơn 20 dịch vụ kết nối luôn hoạt động tại Griffith University, phục vụ hơn 50.000 sinh viên và nhân viên trong trường. May mắn là anh <agentsLink>tận dụng tốt LLM agents</agentsLink> để lo phần lớn công việc nhàm chán.",
+    "intro2": "Ban đêm, anh học Honours ngành khoa học máy tính và nghiên cứu memory systems cho LLM. Tham vọng hơn, anh đang nhắm tới LLM thuần Việt (Vietnamese-native LLM) trong tương lai không xa. Trong khoảng 100.000 paper AI xuất bản năm 2026, anh đóng góp <oneLink>một bài báo</oneLink> và đã trình bày tại ICKG 2026 ở Thẩm Dương, Trung Quốc.",
     "intro3": "Anh thích làm mấy app linh tinh cho vui (như <parkingLink>Brisbane Parking Finder</parkingLink> và <vinikeyLink>ViniKey</vinikeyLink>) và một mình đảm nhận thiết kế UI/UX tại <luciusLink>Lucius Capital</luciusLink>.",
-    "intro4": "Đời thì ngắn mà thế giới thì rộng, nên Rodo giữ một <dreamLink>danh sách 100</dreamLink> điều kỳ quặc muốn làm trước khi chết. Gần đây nhất? Đấu chessboxing với một anh có kinh nghiệm MMA ở Sydney khi mới học boxing được 2 buổi! Thỉnh thoảng anh đăng bài trên <substackLink>Substack</substackLink>, <instaLink>Instagram</instaLink> và <youtubeLink>YouTube</youtubeLink>. Bạn biết tìm anh ở đâu rồi đấy.",
+    "intro4": "Đời thì ngắn mà thế giới thì rộng, nên Rodo giữ một <dreamLink>danh sách 100</dreamLink> điều kỳ quặc muốn làm trước khi chết. Gần đây nhất? Đấu chessboxing với 1 thằng có kinh nghiệm MMA ở Sydney với 2 buổi học boxing! Thỉnh thoảng anh đăng bài trên <substackLink>Substack</substackLink>, <instaLink>Instagram</instaLink> và <youtubeLink>YouTube</youtubeLink>. Bạn biết tìm anh ấy ở đâu rồi đấy.",
     "selectedWork": "Dự án tiêu biểu",
     "writing": "Dubito, ergo cogito, ergo sum",
-    "rodoLand": "Chuyện gì đang xảy ra ở Rodo Land",
+    "rodoLand": "Trên dòng sự kiện Rodo Land",
     "work": {
       "paper": "Graph-based personalised memory for LLM agents",
       "paperNote": "xuất bản tại ICKG 2026",
       "parking": "Brisbane Parking Finder",
       "parkingNote": "tìm chỗ đỗ xe ngoài đường ở trung tâm Brisbane",
       "lucius": "Lucius Capital",
-      "luciusNote": "dự án UI/UX/kỹ thuật một mình lớn nhất đến nay"
+      "luciusNote": "dự án solo UI/UX/kỹ thuật lớn nhất đến nay"
     },
     "allWriting": "Xem thêm trên Substack",
     "sayHi": "Chào mình qua <emailLink>{{email}}</emailLink>, hoặc tìm mình trên <githubLink>GitHub</githubLink>, <linkedinLink>LinkedIn</linkedinLink>, <xLink>X</xLink>, <instaLink>IG</instaLink>, <youtubeLink>YT</youtubeLink> và <substackLink>Substack</substackLink>.",
