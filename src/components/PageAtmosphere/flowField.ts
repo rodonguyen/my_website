@@ -49,9 +49,9 @@ export function advectPoint(x: number, y: number, time: number, speed: number, c
 }
 
 export function filamentCount(width: number): number {
-	if (width < 640) return 34
-	if (width < 1100) return 58
-	return 76
+	if (width < 640) return 44
+	if (width < 1100) return 75
+	return 99
 }
 
 /** Prefer the side margins around the 800px column so the bio stays quiet. */

@@ -1,87 +1,173 @@
-import { changeWindowTitle } from '../utils/utils'
-import rodoImage from '../assets/home/Rodo.jpg'
-import SocialIcons from '../components/SocialIcons'
 import { Link } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
-import LanguageSwitcher from '../components/LanguageSwitcher'
-import FeaturedMedia from '../components/FeaturedMedia/FeaturedMedia'
-import ScrambleText from '../components/ScrambleText'
-import SubstackSubscribe from '../components/SubstackSubscribe'
-import ThoughtBubble from '../components/ThoughtBubble'
-import HomeIntro from '../components/HomeIntro'
+import { FaCamera, FaInstagram, FaLinkedin, FaXTwitter, FaYoutube } from 'react-icons/fa6'
+import type { IconType } from 'react-icons'
+import { Trans, useTranslation } from 'react-i18next'
+import substackPosts from 'virtual:substack-posts'
+import portrait from '../assets/home/portrait.jpg'
+import { mediaPosts } from '../data/mediaPosts'
+import type { MediaPlatform } from '../data/types'
+import { changeWindowTitle, Hyperlink } from '../utils/utils'
+import { INSTAGRAM_HREF, SUBSTACK_HREF, YOUTUBE_HREF } from '../components/SocialIcons'
+import posthog from '../posthog'
+
+const LLM_AGENTS_HREF = 'https://lnkd.in/p/ggtihNzi'
+const PAPER_HREF = 'https://arxiv.org/abs/2609.08599'
+const PARKING_HREF = 'https://brisbane-parking-finder.netlify.app/'
+const VINIKEY_HREF = 'https://plugins.omarchy.org/plugin.html?id=rodonguyen.vinikey'
+const LUCIUS_HREF = 'https://lucius.capital/'
+const YOUTUBE_VIDEO_ID = 'x8ZmhqwKTFY'
+
+const selectedWork = [
+	{ key: 'paper', to: '/ickg26' },
+	{ key: 'lucius', href: LUCIUS_HREF },
+	{ key: 'parking', href: PARKING_HREF }
+]
+
+const platformIcons: Record<MediaPlatform | 'youtube', { Icon: IconType; label: string }> = {
+	youtube: { Icon: FaYoutube, label: 'YouTube' },
+	linkedin: { Icon: FaLinkedin, label: 'LinkedIn' },
+	x: { Icon: FaXTwitter, label: 'X' },
+	instagram: { Icon: FaInstagram, label: 'Instagram' },
+	photo: { Icon: FaCamera, label: 'Photo' }
+}
+
+/** Small corner badge naming where a Rodo Land tile links to. */
+const PlatformBadge = ({ platform }: { platform: keyof typeof platformIcons }) => {
+	const { Icon, label } = platformIcons[platform]
+	return (
+		<span className={`home-photos__badge home-photos__badge--${platform}`} title={label}>
+			<Icon aria-hidden="true" />
+			<span className="sr-only">{label}</span>
+		</span>
+	)
+}
+
+const formatMonth = (isoDate: string, locale: string) => {
+	const date = new Date(isoDate)
+	if (Number.isNaN(date.getTime())) return isoDate
+	return date.toLocaleDateString(locale, { month: 'short', year: 'numeric' })
+}
 
 const Home = () => {
-	const { t } = useTranslation()
+	const { t, i18n } = useTranslation()
 	changeWindowTitle(window.location.pathname)
 
+	const ext = (href: string) => <Hyperlink href={href} className="site-link" />
+
 	return (
-		<div className="home-page">
-			<LanguageSwitcher className="absolute top-4 right-4 z-30" />
-			<div className="container flex flex-col items-center text-center ">
-				<div className="avatar-stage">
-					<div className="avatar">
-						<div className="rounded-full md:w-48 w-24">
-							<img
-								src={rodoImage}
-								alt="Rodo Avatar"
-								className="rounded-full"
-								width={385}
-								height={384}
-								fetchPriority="high"
-							/>
-						</div>
-					</div>
-					<ThoughtBubble text={t('homeIntro.thought')} />
-				</div>
-				<h1 className="text-4xl font-bold mb-6">Rodo</h1>
-				<p className="text-xl text-base-content/85 mb-4">
-					<ScrambleText text={t('homeIntro.tagline')} />
-				</p>
-				<div className="flex space-x-6 mb-12 text-base-content/85">
-					<SocialIcons />
-				</div>
+		<div className="home site-w">
+			<header className="home-hero">
+				<h1>
+					Rodo
+					<br />
+					Nguyen
+				</h1>
+				<img src={portrait} alt="Rodo, arms crossed" width={900} height={1117} fetchPriority="high" />
+			</header>
 
-				<div className="custom-card">
-					<div className="card-body text-left text-base-content/80">
-						<h2 className="card-title">👋 {t('homeIntro.greeting')}</h2>
-						<HomeIntro />
-					</div>
-				</div>
-			</div>
+			<p>
+				<Trans i18nKey="home.intro1" components={{ agentsLink: ext(LLM_AGENTS_HREF) }} />
+			</p>
+			<p>
+				<Trans i18nKey="home.intro2" components={{ oneLink: ext(PAPER_HREF) }} />
+			</p>
+			<p>
+				<Trans
+					i18nKey="home.intro3"
+					components={{ parkingLink: ext(PARKING_HREF), vinikeyLink: ext(VINIKEY_HREF), luciusLink: ext(LUCIUS_HREF) }}
+				/>
+			</p>
+			<p>
+				<Trans
+					i18nKey="home.intro4"
+					components={{
+						dreamLink: <Link to="/list100" className="site-link" />,
+						substackLink: ext(SUBSTACK_HREF),
+						instaLink: ext(INSTAGRAM_HREF),
+						youtubeLink: ext(YOUTUBE_HREF)
+					}}
+				/>
+			</p>
 
-			<FeaturedMedia />
+			<h2>{t('home.selectedWork')}</h2>
+			<ul>
+				{selectedWork.map((item) => {
+					const label = t(`home.work.${item.key}`)
+					return (
+						<li key={item.key}>
+							{item.to ? (
+								<Link to={item.to} className="site-link">
+									{label}
+								</Link>
+							) : (
+								<Hyperlink
+									href={item.href}
+									className="site-link"
+									onClick={() => posthog.capture('project_opened', { project: item.key, link_type: 'live' })}
+								>
+									{label}
+								</Hyperlink>
+							)}{' '}
+							<span className="soft">— {t(`home.work.${item.key}Note`)}</span>
+						</li>
+					)
+				})}
+			</ul>
 
-			<div className="container flex flex-col items-center text-center">
-				<h2 className="text-xl font-bold mt-6 text-base-content/65">{t('homeOthers.title')}</h2>
+			<h2>{t('home.writing')}</h2>
+			<ul>
+				{substackPosts.slice(0, 5).map((post) => (
+					<li key={post.url}>
+						<Hyperlink href={post.url} className="site-link" onClick={() => posthog.capture('featured_writing_opened')}>
+							{post.title}
+						</Hyperlink>{' '}
+						<span className="soft">— {formatMonth(post.date, i18n.language)}</span>
+					</li>
+				))}
+				<li>
+					<Hyperlink href={SUBSTACK_HREF} className="site-link soft">
+						{t('home.allWriting')} →
+					</Hyperlink>
+				</li>
+			</ul>
 
-				<Link to="/career" className="custom-card">
-					<div className="card-body text-left">
-						<h2 className="card-title">👔 {t('homeOthers.careerTitle')}</h2>
-						<p className="text-base-content/65">{t('homeOthers.careerDescription')}</p>
-					</div>
-				</Link>
-
-				<Link to="/apps" className="custom-card">
-					<div className="card-body text-left">
-						<h2 className="card-title">🚀 {t('homeOthers.appsTitle')}</h2>
-						<p className="text-base-content/65">{t('homeOthers.appsDescription')}</p>
-					</div>
-				</Link>
-
-				<Link to="/list100" className="custom-card">
-					<div className="card-body text-left">
-						<h2 className="card-title">❤️‍🔥 {t('homeOthers.list100Title')}</h2>
-						<p className="text-base-content/65">{t('homeOthers.list100Description')}</p>
-					</div>
-				</Link>
-
-				<div className="custom-card justify-center">
-					<div className="card-body">
-						<h2 className="card-title ">✍🏽 {t('homeOthers.subscribeTitle')} </h2>
-						<p>{t('homeOthers.subscribeDescription')}</p>
-						<SubstackSubscribe />
-					</div>
-				</div>
+			<h2>{t('home.rodoLand')}</h2>
+			<div className="home-photos">
+				<Hyperlink
+					href={`https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`}
+					className="home-photos__wide"
+					title={t('home.videoTitle')}
+					onClick={() => posthog.capture('featured_video_opened')}
+				>
+					<img
+						src={`https://i.ytimg.com/vi/${YOUTUBE_VIDEO_ID}/maxresdefault.jpg`}
+						alt={t('home.videoTitle')}
+						loading="lazy"
+						width={1280}
+						height={720}
+					/>
+					<PlatformBadge platform="youtube" />
+				</Hyperlink>
+				{mediaPosts.map((post) => (
+					<Hyperlink
+						key={post.id}
+						href={post.href}
+						title={post.excerpt}
+						onClick={() =>
+							posthog.capture('featured_media_opened', { media: post.analyticsId, platform: post.platform })
+						}
+					>
+						<img
+							src={post.image}
+							alt={post.imageAlt}
+							loading="lazy"
+							width={post.imageWidth}
+							height={post.imageHeight}
+							style={{ objectPosition: post.objectPosition }}
+						/>
+						<PlatformBadge platform={post.platform} />
+					</Hyperlink>
+				))}
 			</div>
 		</div>
 	)

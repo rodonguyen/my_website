@@ -13,7 +13,6 @@ type Filament = {
 }
 
 const MAX_DPR = 1.75
-const COLUMN = 800
 
 function prefersReducedMotion() {
 	return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -23,9 +22,9 @@ function spawnFilament(width: number, height: number, time = 0, grown = 0): Fila
 	const fil: Filament = {
 		pts: [{ x: gutterSpawnX(width), y: Math.random() * height }],
 		speed: 0.4 + Math.random() * 0.26,
-		maxLen: 120 + Math.floor(Math.random() * 80),
+		maxLen: 144 + Math.floor(Math.random() * 96),
 		life: 0,
-		maxLife: 520 + Math.random() * 280,
+		maxLife: 624 + Math.random() * 336,
 		hold: grown > 0 ? 0 : 20 + Math.floor(Math.random() * 240),
 		blue: Math.random() < 0.18,
 		width: 0.45 + Math.random() * 0.75
@@ -127,7 +126,7 @@ const InkFlowAtmosphere = () => {
 		let last = performance.now()
 		let filaments: Filament[] = []
 		let cursor: Vec2 | null = null
-		const ink = readCssColor('--ink', '#3a342e')
+		let ink = readCssColor('--ink', '#3a342e')
 		const reduced = prefersReducedMotion()
 
 		const recycle = (fil: Filament) => {
@@ -151,9 +150,6 @@ const InkFlowAtmosphere = () => {
 				stepScale = dt / 16.67
 			}
 			ctx.clearRect(0, 0, width, height)
-
-			const colLeft = Math.max(0, (width - COLUMN) / 2)
-			const colRight = colLeft + Math.min(COLUMN, width)
 
 			for (const fil of filaments) {
 				const head = fil.pts[fil.pts.length - 1]
@@ -181,12 +177,10 @@ const InkFlowAtmosphere = () => {
 					}
 				}
 
-				const tip = fil.pts[fil.pts.length - 1]
 				const faded = fil.life / fil.maxLife
 				const growIn = Math.min(1, Math.max(0, fil.pts.length - 1) / Math.max(12, fil.maxLen * 0.4))
 				const fadeOut = faded < 0.48 ? 1 : Math.max(0, 1 - (faded - 0.48) / 0.52)
-				const inColumn = tip.x > colLeft + 24 && tip.x < colRight - 24
-				const alpha = (inColumn ? 0.1 : 0.28) * fadeOut * (0.15 + 0.85 * growIn)
+				const alpha = 0.28 * fadeOut * (0.15 + 0.85 * growIn)
 				const color = fil.blue ? 'rgba(70, 96, 118, 1)' : ink
 				drawFadingStroke(ctx, fil.pts, color, fil.width, alpha)
 			}
@@ -241,8 +235,17 @@ const InkFlowAtmosphere = () => {
 			}
 		}
 
+		const onThemeChange = () => {
+			ink = readCssColor('--ink', '#3a342e')
+			if (reduced) paintStaticWash(ctx, width, height, ink)
+		}
+		const schemeQuery = window.matchMedia('(prefers-color-scheme: dark)')
+		const themeObserver = new MutationObserver(onThemeChange)
+
 		resize()
 		window.addEventListener('resize', resize)
+		schemeQuery.addEventListener('change', onThemeChange)
+		themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
 		window.addEventListener('pointermove', onPointer, { passive: true })
 		document.addEventListener('pointerleave', onPointerLeave)
 		document.addEventListener('visibilitychange', onVisibility)
@@ -256,6 +259,8 @@ const InkFlowAtmosphere = () => {
 			running = false
 			cancelAnimationFrame(raf)
 			window.removeEventListener('resize', resize)
+			schemeQuery.removeEventListener('change', onThemeChange)
+			themeObserver.disconnect()
 			window.removeEventListener('pointermove', onPointer)
 			document.removeEventListener('pointerleave', onPointerLeave)
 			document.removeEventListener('visibilitychange', onVisibility)

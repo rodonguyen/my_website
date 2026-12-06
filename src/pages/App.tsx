@@ -5,7 +5,7 @@ import InkFlowAtmosphere from '../components/PageAtmosphere/InkFlowAtmosphere'
 import '../stylesheets/App.css'
 
 import { Suspense, lazy } from 'react'
-import { Outlet, BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom'
+import { Outlet, BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 const List100 = lazy(() => import('./List100'))
 const TimeIHaveLeft = lazy(() => import('./TimeIHaveLeft'))
 const NotFound = lazy(() => import('./NotFound'))
@@ -24,13 +24,11 @@ function RouteFallback() {
 }
 
 function AppShell() {
-	const showNav = useLocation().pathname !== '/'
-
 	return (
-		<div className={`app-shell relative isolate flex min-h-screen flex-col${showNav ? ' pt-12' : ''}`}>
+		<div className="app-shell relative isolate flex min-h-screen flex-col">
 			<InkFlowAtmosphere />
-			{showNav ? <NavBar /> : null}
-			<div className="relative z-1 flex min-h-0 flex-1 flex-col">
+			<NavBar />
+			<div className="relative flex min-h-0 flex-1 flex-col">
 				<div className="flex-1">
 					<Suspense fallback={<RouteFallback />}>
 						<Outlet />

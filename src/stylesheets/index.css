@@ -19,42 +19,62 @@
 @source not '../setupTests.ts';
 
 @plugin "daisyui" {
-  themes: light --default;
+  themes: light --default, dark;
 }
 
 @theme {
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
-    'Droid Sans', 'Helvetica Neue', sans-serif;
+  --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
 :root {
-  --page-bg: #f2e9dc;
-  --page-bg-highlight: #fffdf9;
-  --card-bg: #fffdf9;
-  --card-bg-hover: #fff4ea;
-  --card-border: #e6d9cc;
-  --card-border-hover: #d2c0ae;
-  --page-rule: #d8c8b6;
-  --card-shadow: 0 1px 2px rgb(60 40 20 / 0.06);
-  --card-shadow-hover: 0 6px 16px rgb(60 40 20 / 0.08);
-  --featured-bg: #f8e6d4;
-  --featured-bg-hover: #f3d7bc;
-  --featured-border: #efd2b6;
-  --featured-border-hover: #e4bc94;
-  --featured-glow: #ff6719;
-  --featured-ember: #c47a4a;
-  --featured-wash-tl: radial-gradient(140% 100% at 0% 0%, color-mix(in srgb, var(--page-bg-highlight) 96%, transparent) 0%, transparent 46%),
-    radial-gradient(95% 85% at 100% 100%, color-mix(in srgb, var(--featured-ember) 5%, transparent) 0%, transparent 52%),
-    linear-gradient(158deg, color-mix(in srgb, var(--page-bg-highlight) 62%, var(--featured-bg)) 0%, var(--featured-bg) 56%, color-mix(in srgb, var(--featured-ember) 5%, var(--featured-bg)) 100%);
-  --featured-wash-tr: radial-gradient(140% 100% at 100% 0%, color-mix(in srgb, var(--page-bg-highlight) 96%, transparent) 0%, transparent 46%),
-    radial-gradient(95% 85% at 0% 100%, color-mix(in srgb, var(--featured-ember) 5%, transparent) 0%, transparent 52%),
-    linear-gradient(202deg, color-mix(in srgb, var(--page-bg-highlight) 62%, var(--featured-bg)) 0%, var(--featured-bg) 56%, color-mix(in srgb, var(--featured-ember) 4%, var(--featured-bg)) 100%);
-  --featured-wash: var(--featured-wash-tl);
-  --focus-ring: #ff6719;
+  --page-bg: #f3f1ec;
+  --page-bg-highlight: #f3f1ec;
+  --fg: #111111;
+  --soft: #77736c;
+  --accent: #d8432b;
+  --card-bg: #faf9f5;
+  --card-bg-hover: #ffffff;
+  --card-border: #dcd8cf;
+  --card-border-hover: #b9b4a9;
+  --page-rule: #d9d5cc;
+  --card-shadow: none;
+  --card-shadow-hover: none;
+  --focus-ring: var(--accent);
   --paper: var(--page-bg);
-  --ink: #3a342e;
+  --ink: #1a1a1a;
   --timeline-axis: color-mix(in srgb, var(--ink) 10%, var(--page-rule));
-  --page-wash: radial-gradient(circle at 50% 0%, var(--page-bg-highlight) 0%, var(--page-bg) 62%);
+  --page-wash: none;
+}
+
+/* Dark: follows the system unless the nav toggle pinned a theme on <html data-theme>. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --page-bg: #0f0f0e;
+    --page-bg-highlight: #0f0f0e;
+    --fg: #ecebe6;
+    --soft: #8a877f;
+    --accent: #ff6247;
+    --card-bg: #161614;
+    --card-bg-hover: #1c1c1a;
+    --card-border: #2a2926;
+    --card-border-hover: #45433f;
+    --page-rule: #2a2926;
+    --ink: #d8d6cf;
+  }
+}
+
+:root[data-theme="dark"] {
+  --page-bg: #0f0f0e;
+  --page-bg-highlight: #0f0f0e;
+  --fg: #ecebe6;
+  --soft: #8a877f;
+  --accent: #ff6247;
+  --card-bg: #161614;
+  --card-bg-hover: #1c1c1a;
+  --card-border: #2a2926;
+  --card-border-hover: #45433f;
+  --page-rule: #2a2926;
+  --ink: #d8d6cf;
 }
 
 html {
@@ -74,20 +94,6 @@ body {
   background-color: transparent;
 }
 
-.site-nav {
-  background-color: color-mix(in srgb, var(--page-bg-highlight) 58%, transparent);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-}
-
-@media (prefers-reduced-transparency: reduce) {
-  .site-nav {
-    background-color: var(--page-bg);
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-}
-
 .ink-flow-atmosphere {
   position: fixed;
   inset: 0;
@@ -96,12 +102,6 @@ body {
   width: 100%;
   height: 100%;
 }
-
-  .home-page {
-    position: relative;
-    min-height: 100%;
-    overflow-x: clip;
-  }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
@@ -128,11 +128,6 @@ code {
     box-shadow: var(--card-shadow-hover);
   }
 
-  .home-page .container {
-    position: relative;
-    z-index: 1;
-  }
-
   .timeline {
     --color-base-300: var(--timeline-axis);
   }
@@ -147,103 +142,6 @@ code {
 
   .h1 {
     @apply text-3xl font-bold mt-4 mb-8;
-  }
-
-  .avatar-stage {
-    @apply relative inline-block mt-14 mb-2 md:mt-12;
-  }
-
-  .thought-bubble {
-    @apply pointer-events-none absolute z-[1] rounded-[1.15rem] border-2 border-gray-800 bg-white px-2.5 py-1.5 text-center text-[0.7rem] font-bold leading-snug text-gray-900 md:px-3.5 md:py-2 md:text-sm;
-    left: 72%;
-    top: -1.4rem;
-    width: max-content;
-    max-width: 7.5rem;
-    box-shadow: 0 6px 16px rgb(15 23 42 / 0.1);
-    transform: rotate(-5deg);
-    animation: thought-float 3.2s ease-in-out infinite;
-  }
-
-  .thought-bubble__dot {
-    @apply absolute rounded-full border-2 border-gray-800 bg-white;
-  }
-
-  .thought-bubble__dot--lg {
-    width: 0.55rem;
-    height: 0.55rem;
-    left: 0.55rem;
-    bottom: -0.7rem;
-  }
-
-  .thought-bubble__dot--sm {
-    width: 0.35rem;
-    height: 0.35rem;
-    left: 0.15rem;
-    bottom: -1.15rem;
-  }
-
-  .media-band {
-    position: relative;
-    z-index: 1;
-    width: min(calc(100% - 2rem), 76rem);
-    margin: 1rem auto;
-    container-type: inline-size;
-    container-name: media-band;
-  }
-
-  .media-band__grid {
-    --media-card-width: 17.5rem;
-    --media-card-gap: 1rem;
-    display: flex;
-    flex-direction: column;
-    gap: var(--media-card-gap);
-  }
-
-  .media-band__col {
-    display: contents;
-  }
-
-  .media-band__item,
-  .media-band__item > .featured-card {
-    min-width: 0;
-    width: 100%;
-  }
-
-  .featured-card {
-    --spot-x: 50%;
-    --spot-y: 32%;
-    @apply relative flex h-auto min-h-0 flex-col rounded-xl border p-4 text-left text-inherit no-underline transition-shadow duration-100 md:p-5;
-    background-color: var(--featured-bg);
-    background-image: var(--featured-wash);
-    background-repeat: no-repeat;
-    border-color: var(--featured-border);
-    isolation: isolate;
-    box-shadow: var(--card-shadow), inset 0 1px 0 rgb(255 253 249 / 0.55);
-  }
-
-  .featured-card--video,
-  .featured-card--pin {
-    --featured-wash: var(--featured-wash-tr);
-  }
-
-  .featured-card::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    pointer-events: none;
-    z-index: 0;
-    opacity: 0;
-    background: radial-gradient(240px circle at var(--spot-x) var(--spot-y),
-        rgb(255 253 249 / 0.55) 0%,
-        rgb(255 253 249 / 0.16) 32%,
-        transparent 64%);
-    transition: opacity 180ms ease;
-  }
-
-  .featured-card > * {
-    position: relative;
-    z-index: 1;
   }
 
   .project-card {
@@ -328,93 +226,6 @@ code {
     outline-offset: 2px;
   }
 
-  .featured-card:hover {
-    border-color: var(--featured-border-hover);
-    box-shadow: var(--card-shadow-hover), inset 0 1px 0 rgb(255 253 249 / 0.7);
-  }
-
-  .featured-card:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-
-  .featured-card__badge {
-    position: absolute;
-    top: 0.5rem;
-    left: 0.5rem;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35rem;
-    max-width: calc(100% - 1rem);
-    padding: 0.25rem 0.55rem;
-    border-radius: 999px;
-    background: rgb(255 253 249 / 0.92);
-    color: var(--ink);
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.2;
-    box-shadow: 0 1px 2px rgb(60 40 20 / 0.08);
-  }
-
-  .featured-card__label {
-    @apply mb-3 flex items-center gap-1.5 text-sm font-semibold tracking-wide text-base-content/70;
-  }
-
-  .featured-card__brand-icon {
-    @apply text-base;
-  }
-
-  .featured-card__brand-icon--youtube {
-    color: #ef4444;
-  }
-
-  .featured-card__brand-icon--substack {
-    color: #ff6719;
-  }
-
-  .featured-card__brand-icon--linkedin {
-    color: #0a66c2;
-  }
-
-  .featured-card__brand-icon--x,
-  .featured-card__brand-icon--instagram,
-  .featured-card__brand-icon--photo {
-    color: var(--ink);
-  }
-
-  .featured-card__media {
-    @apply relative mb-3 w-full overflow-hidden rounded-lg bg-black/5;
-  }
-
-  .featured-card__image {
-    @apply block h-auto w-full transition-transform duration-300 ease-out;
-  }
-
-  .featured-card:hover .featured-card__image {
-    transform: scale(1.03);
-  }
-
-  .featured-card__title {
-    @apply mb-2 text-lg font-bold leading-snug text-base-content;
-  }
-
-  .featured-card__excerpt {
-    @apply mb-3 text-base leading-relaxed text-base-content/75;
-  }
-
-  .featured-card__meta {
-    @apply mt-auto flex items-center justify-between gap-3 text-sm text-base-content/50;
-  }
-
-  .featured-card__meta--end {
-    justify-content: flex-end;
-  }
-
-  .featured-card__cta {
-    @apply shrink-0 font-medium text-[#FF6719] hover:underline;
-  }
-
   .visitors-map-loader {
     @apply absolute inset-0 flex flex-col items-center justify-center gap-1 px-3;
     background: var(--map-ocean, #006fbe);
@@ -448,76 +259,6 @@ code {
   }
 }
 
-@media (min-width: 640px) {
-  .media-band__grid {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    justify-content: center;
-    align-items: flex-start;
-    width: calc(2 * var(--media-card-width) + var(--media-card-gap));
-    max-width: 100%;
-    margin-inline: auto;
-  }
-
-  .media-band__col {
-    display: flex;
-    flex-direction: column;
-    flex: 0 0 var(--media-card-width);
-    width: var(--media-card-width);
-    gap: var(--media-card-gap);
-  }
-}
-
-@container media-band (min-width: 73rem) {
-  .media-band__grid {
-    display: grid;
-    width: 100%;
-    grid-template-columns: repeat(auto-fill, var(--media-card-width));
-    justify-content: center;
-    align-items: start;
-    gap: var(--media-card-gap);
-  }
-
-  .media-band__col {
-    display: contents;
-  }
-}
-
-@media (min-width: 768px) {
-  .thought-bubble {
-    left: 76%;
-    top: 0.35rem;
-    max-width: none;
-    white-space: nowrap;
-  }
-
-  .thought-bubble__dot--lg {
-    left: 0.7rem;
-    bottom: -0.8rem;
-    width: 0.65rem;
-    height: 0.65rem;
-  }
-
-  .thought-bubble__dot--sm {
-    left: 0.2rem;
-    bottom: -1.3rem;
-    width: 0.4rem;
-    height: 0.4rem;
-  }
-}
-
-@keyframes thought-float {
-
-  0%,
-  100% {
-    transform: rotate(-5deg) translateY(0);
-  }
-
-  50% {
-    transform: rotate(-5deg) translateY(-4px);
-  }
-}
-
 @keyframes visitors-ripple {
   0% {
     transform: scale(0.25);
@@ -530,35 +271,7 @@ code {
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .featured-card:hover::after {
-    opacity: 1;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-
-  .featured-card,
-  .featured-card::after,
-  .featured-card__image,
-  .project-card,
-  .project-card__image,
-  .project-card__cta {
-    transition: none;
-  }
-
-  .featured-card::after {
-    display: none;
-  }
-
-  .featured-card:hover .featured-card__image,
-  .project-card:hover .project-card__image {
-    transform: none;
-  }
-
-  .thought-bubble {
-    animation: none;
-  }
 
   .visitors-map-loader__ripple {
     animation: none;
@@ -614,4 +327,191 @@ body,
   background-size: 160% 120% !important;
   background-position: top center !important;
   background-attachment: fixed !important;
+}
+/* Site chrome + home */
+body {
+  color: var(--fg);
+}
+
+.site-w {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-link {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.site-link:hover,
+.site-quiet:hover {
+  color: var(--accent);
+}
+
+.site-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  font-size: 15px;
+}
+
+.site-top nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 18px;
+}
+
+.site-top button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.home {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.home-hero {
+  /*
+   * The portrait sits flush right at 45% of the column. The name is sized from the column width
+   * so the portrait's left edge (55% in) cuts through the middle of the last "n" of "Nguyen",
+   * which lands about 3.03 font-sizes into the word.
+   */
+  container-type: inline-size;
+  display: grid;
+  align-items: end;
+  padding: 32px 0 64px;
+}
+
+.home-hero img {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  width: 45%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.home-hero h1 {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  /* White + difference: dark on the light page, light on the dark page, inverted over the photo. */
+  color: #fff;
+  mix-blend-mode: difference;
+  font-size: calc(55cqi / 3.03);
+  line-height: 0.85;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+  padding-bottom: 4px;
+}
+
+.home p {
+  margin-bottom: 1.1em;
+}
+
+.home h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 72px 0 14px;
+}
+
+.home li {
+  padding: 6px 0;
+}
+
+.home .soft {
+  color: var(--soft);
+}
+
+.home-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.home-photos a {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.home-photos a.home-photos__wide img {
+  object-position: 62% center;
+}
+
+.home-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.home-photos__badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 16px;
+  color: #111;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+}
+
+.home-photos__badge--youtube {
+  color: #ff0033;
+}
+
+.home-photos__badge--linkedin {
+  color: #0a66c2;
+}
+
+.home-photos__badge--instagram {
+  color: #e1306c;
+}
+
+.home-photos a:hover img {
+  transform: scale(1.03);
+}
+
+.site-footer {
+  margin-top: 96px;
+  padding-bottom: 48px;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.site-footer .soft {
+  margin-top: 24px;
+  font-size: 15px;
+  color: var(--soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-photos img {
+    transition: none;
+  }
+}
+
+/* The shell is an isolated stacking context; the hero name's blend needs an opaque backdrop inside it. */
+.app-shell {
+  background-color: var(--page-bg);
 }

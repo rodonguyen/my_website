@@ -44,7 +44,7 @@ const List100 = () => {
 				<li>✗ {t('list100.items.skyDive')}</li>
 				<li>✗ {t('list100.items.campMilkyWay')}</li>
 				<li>✗ {t('list100.items.everestBaseCamp')}</li>
-				<li>✗ {t('list100.items.chessBoxing')}</li>
+				<li>✅ {t('list100.items.chessBoxing')}</li>
 				<li>✗ {t('list100.items.cuddleLions')}</li>
 				<li>✗ {t('list100.items.rideHorse')}</li>
 				<li>✗ {t('list100.items.buyHouseParents')}</li>

@@ -35,6 +35,6 @@ describe('flowField', () => {
 
 	it('scales filament count on larger viewports', () => {
 		expect(filamentCount(390)).toBeLessThan(filamentCount(1280))
-		expect(filamentCount(1440)).toBeLessThanOrEqual(90)
+		expect(filamentCount(1440)).toBeLessThanOrEqual(100)
 	})
 })

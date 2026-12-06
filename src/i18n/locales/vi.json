@@ -15,57 +15,25 @@
     "notFound": "Không tìm thấy trang...",
     "clickToGoHome": "Nhấn vào đây để quay về Trang chủ"
   },
-  "homeIntro": {
-    "thought": "I want more time!!",
-    "tagline": "Xây dựng những kiệt tác!",
-    "greeting": "Hellu!",
-    "intro1": "Mình là Rodo, thích mày mò, <dreamLink>sống mộng mơ</dreamLink>, và ra trường làm kỹ sư phần mềm. Mình cũng hay thích code <appsLink>product linh tinh</appsLink> nữa (builder bẩm sinh).",
-    "intro2": "Mình đang làm data engineer tại Griffith Uni, di cư ODI pipeline 10 năm tuổi sang Azure. AI giúp mình rất nhiều trong những việc nhàm chán này -- mình nghĩ mình đang ở mức expert khi dùng AI để <legacyLink>di cư khỏi phần mềm phần mềm tiền sử</legacyLink>.",
-    "intro3": "Mình cũng đang thử hướng học thuật hơn và <honoursLink>học Honours</honoursLink> cử nhân khoa học máy tính ở Griffith (và mình ghét màu đỏ rồi). Mình đang nghiên cứu external memory cho LLM agent và tham vọng hơn là train mô hình LLM native tiếng Việt đủ sức cạnh tranh với models hiện tai. Trong ~100k paper AI xuất bản năm 2026, mình vui vail* khi chia sẻ là mình đóng góp được <oneLink>MỘT bài báo</oneLink> trong đống đó.",
-    "intro4": "Mình thích chia sẻ nhưng vẫn không có thời gian làm content creator. Dù sao thì follow <instaLink>insta</instaLink> (reels) và <youtubeLink>youtube</youtubeLink> (video dài hơn) nếu bạn hứng thú nhé."
-  },
-  "homeFeatured": {
-    "label": "Bài viết, video và bài đăng"
-  },
-  "homeMedia": {
-    "linkedin": "LinkedIn",
-    "linkedinCta": "Đọc trên LinkedIn →",
-    "substack": "Substack",
-    "substackCta": "Đọc trên Substack →",
-    "youtube": "YouTube",
-    "youtubeCta": "Xem trên YouTube →",
-    "x": "X",
-    "xCta": "Đọc trên X →",
-    "instagram": "Instagram",
-    "instagramCta": "Xem trên Instagram →",
-    "photo": "Ảnh",
-    "photoCta": "Mở ảnh →"
-  },
-  "homeLatestPosts": {
-    "empty": "Bài mới sắp tới. Tạm thời xem kho bài trên Substack nhé."
-  },
-  "homePodcast": {
-    "title": "Chia sẻ là sẻ chia",
-    "intro1": "Đôi khi ngẫm lại mình đã lãng phí quãng thời gian đầu du học rất nhiều nên mình viết và làm video để chia sẻ những bài học mình ước ai đó đã dạy cho mình."
-  },
-  "homeOthers": {
-    "title": "Khác",
-    "appsTitle": "Dự án phụ",
-    "appsDescription": "Những thứ mình làm cho vui nhưng thực sự hữu ích",
-    "list100Title": "Danh sách 100",
-    "list100Description": "Những điều mình muốn làm trước khi chết. Lấy cảm hứng từ List100 của Chip Huyen.",
-    "careerTitle": "Hành trình sự nghiệp",
-    "careerDescription": "từ công việc đầu tiên là phụ bếp ở Úc.",
-    "githubTitle": "GitHub",
-    "githubDescription": "Dự án mã nguồn mở, thử nghiệm và code.",
-    "subscribeTitle": "Đăng ký email để nhận cập nhật mới nhất từ mình",
-    "subscribeDescription": "Blog mới, video mới, podcast mới, dự án mới. Bạn sẽ nhận mọi cập nhật qua email.",
-    "subscribePlaceholder": "Nhập email...",
-    "subscribeButton": "Đăng ký",
-    "subscribeSuccess": "Kiểm tra hộp thư để xác nhận đăng ký.",
-    "subscribeTerms": "Khi đăng ký, bạn đồng ý với",
-    "termsOfUse": "Điều khoản sử dụng",
-    "privacyPolicy": "Chính sách quyền riêng tư"
+  "home": {
+    "intro1": "Rodo là kỹ sư phần mềm và dữ liệu ở Brisbane. Ban ngày, anh di cư các ODI pipeline 20 năm tuổi sang Azure và giữ cho hơn 20 dịch vụ kết nối luôn hoạt động tại Griffith University, phục vụ hơn 50.000 sinh viên và nhân viên. May mắn là anh là phù thủy trong khoản <agentsLink>tận dụng LLM agent</agentsLink> để lo phần lớn mấy việc nhàm chán.",
+    "intro2": "Ban đêm, anh học Honours ngành khoa học máy tính và nghiên cứu hệ thống bộ nhớ cho LLM. Tham vọng hơn, LLM native tiếng Việt là thứ anh đang nhắm tới tiếp theo. Trong khoảng 100.000 paper AI xuất bản năm 2026, anh đóng góp <oneLink>một</oneLink> và đã trình bày tại ICKG 2026 ở Thẩm Dương, Trung Quốc.",
+    "intro3": "Anh thích làm mấy app linh tinh cho vui (như <parkingLink>Brisbane Parking Finder</parkingLink> và <vinikeyLink>ViniKey</vinikeyLink>) và một mình đảm nhận thiết kế UI/UX tại <luciusLink>Lucius Capital</luciusLink>.",
+    "intro4": "Đời thì ngắn mà thế giới thì rộng, nên Rodo giữ một <dreamLink>danh sách 100</dreamLink> điều kỳ quặc muốn làm trước khi chết. Gần đây nhất? Đấu chessboxing với một anh có kinh nghiệm MMA ở Sydney khi mới học boxing được 2 buổi! Thỉnh thoảng anh đăng bài trên <substackLink>Substack</substackLink>, <instaLink>Instagram</instaLink> và <youtubeLink>YouTube</youtubeLink>. Bạn biết tìm anh ở đâu rồi đấy.",
+    "selectedWork": "Dự án tiêu biểu",
+    "writing": "Dubito, ergo cogito, ergo sum",
+    "rodoLand": "Chuyện gì đang xảy ra ở Rodo Land",
+    "work": {
+      "paper": "Graph-based personalised memory for LLM agents",
+      "paperNote": "xuất bản tại ICKG 2026",
+      "parking": "Brisbane Parking Finder",
+      "parkingNote": "tìm chỗ đỗ xe ngoài đường ở trung tâm Brisbane",
+      "lucius": "Lucius Capital",
+      "luciusNote": "dự án UI/UX/kỹ thuật một mình lớn nhất đến nay"
+    },
+    "allWriting": "Xem thêm trên Substack",
+    "sayHi": "Chào mình qua <emailLink>{{email}}</emailLink>, hoặc tìm mình trên <githubLink>GitHub</githubLink>, <linkedinLink>LinkedIn</linkedinLink>, <xLink>X</xLink>, <instaLink>IG</instaLink>, <youtubeLink>YT</youtubeLink> và <substackLink>Substack</substackLink>.",
+    "videoTitle": "Sharing is caring, trên YouTube"
   },
   "visitors": {
     "pageTitle": "MapMyVisitors",
@@ -122,7 +90,7 @@
       "skyDive": "Nhảy dù (không có người hướng dẫn)",
       "campMilkyWay": "Cắm trại và ngắm Ngân Hà",
       "everestBaseCamp": "Leo đến trạm cắm trại Everest + ngắm dãy Himalaya",
-      "chessBoxing": "Đấu chess boxing",
+      "chessBoxing": "Đấu một trận chessboxing",
       "cuddleLions": "Ôm sư tử",
       "rideHorse": "Cưỡi ngựa",
       "buyHouseParents": "Mua nhà cho bố mẹ về hưu ở Úc",

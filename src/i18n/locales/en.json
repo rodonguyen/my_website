@@ -15,57 +15,25 @@
     "notFound": "Page Not Found...",
     "clickToGoHome": "Click here to go back to Home Page"
   },
-  "homeIntro": {
-    "thought": "I want more time!!",
-    "tagline": "Engineer great things!",
-    "greeting": "Hello there!",
-    "intro1": "I'm Rodo, a tinkerer, <dreamLink>a dreamer</dreamLink>, and I became a software engineer after graduating. I also like crafting <appsLink>fun, random products</appsLink> (an innate builder I'd say).",
-    "intro2": "I'm working at Griffith Uni as a data engineer, migrating 10 years old ODI pipeline to Azure. AI has helped me tremendously in my daily boring tasks -- I think I'm reaching expert level at leveraging AI to <legacyLink>migrate away from legacy software</legacyLink>.",
-    "intro3": "I'm also trying out a more academic direction and <honoursLink>studying Honours</honoursLink> year of the Bachelor of Computer Science in Griffith (and I hate red now). I'm researching external memory for LLM agent and more ambitiously, aiming to train competitive Vietnamese-native LLM models. Out of ~100k AI papers published in 2026, I'm super delighted / over the moon to say I contributed <oneLink>ONE</oneLink> in that pile.",
-    "intro4": "I love sharing things but still struggle to find time to invest on this content creator thing. Anyway, do follow my <instaLink>insta</instaLink> (reels) and <youtubeLink>youtube</youtubeLink> for longer-form videos if you're interested."
-  },
-  "homeFeatured": {
-    "label": "Writing, video, and posts"
-  },
-  "homeMedia": {
-    "linkedin": "LinkedIn",
-    "linkedinCta": "Read on LinkedIn →",
-    "substack": "Substack",
-    "substackCta": "Read on Substack →",
-    "youtube": "YouTube",
-    "youtubeCta": "Watch on YouTube →",
-    "x": "X",
-    "xCta": "Read on X →",
-    "instagram": "Instagram",
-    "instagramCta": "See on Instagram →",
-    "photo": "Photo",
-    "photoCta": "Open photo →"
-  },
-  "homeLatestPosts": {
-    "empty": "New post coming. Meanwhile, the archive lives on Substack."
-  },
-  "homePodcast": {
-    "title": "Sharing is caring",
-    "intro1": "Looking back to the time at university, I could have used those years better so this is me writing and filming the lessons I wish someone had told me earlier."
-  },
-  "homeOthers": {
-    "title": "Others",
-    "appsTitle": "Side Projects",
-    "appsDescription": "Things I do for fun but actually useful",
-    "list100Title": "List 100",
-    "list100Description": "Things I want to do before I die. Inspired by Chip Huyen's List100.",
-    "careerTitle": "My Career Journey",
-    "careerDescription": "from the very first job as a Kitchenhand in Australia.",
-    "githubTitle": "GitHub",
-    "githubDescription": "Open source projects, experiments, and code.",
-    "subscribeTitle": "Subscribe for new updates",
-    "subscribeDescription": "New blog, new video, new podcast, new project. You will get all updates via email.",
-    "subscribePlaceholder": "Type your email...",
-    "subscribeButton": "Subscribe",
-    "subscribeSuccess": "Check your inbox to confirm your subscription.",
-    "subscribeTerms": "By subscribing you agree to Substack's",
-    "termsOfUse": "Terms of Use",
-    "privacyPolicy": "Privacy Policy"
+  "home": {
+    "intro1": "Rodo is a software and data engineer in Brisbane. By day, he migrates 20-year-old ODI pipelines to Azure and keeps 20+ connected services online at Griffith University, serving more than 50,000 students and staff. Luckily, he's a wizard at <agentsLink>leveraging LLM agents</agentsLink> for most of the boring parts.",
+    "intro2": "By night, he studies Computer Science (Honours) and researches memory systems for LLMs. More ambitiously, Vietnamese-native LLMs are what he's eyeing next. Of the ~100,000 AI papers published in 2026, he contributed <oneLink>one</oneLink> and presented it at ICKG 2026 in Shenyang, China.",
+    "intro3": "He loves building fun, random apps (like <parkingLink>Brisbane Parking Finder</parkingLink> and <vinikeyLink>ViniKey</vinikeyLink>) and single-handedly shipped the UI/UX design at <luciusLink>Lucius Capital</luciusLink>.",
+    "intro4": "Life is short and the world is vast, so Rodo keeps a <dreamLink>list of 100</dreamLink> odd things to do before he dies. The most recent one? Chessboxing a guy with MMA experience in Sydney with only 2 boxing classes! He posts on <substackLink>Substack</substackLink>, <instaLink>Instagram</instaLink> and <youtubeLink>YouTube</youtubeLink> sometimes. You know where to find him.",
+    "selectedWork": "Selected work",
+    "writing": "Dubito, ergo cogito, ergo sum",
+    "rodoLand": "What's happening at Rodo Land",
+    "work": {
+      "paper": "Graph-based personalised memory for LLM agents",
+      "paperNote": "published at ICKG 2026",
+      "parking": "Brisbane Parking Finder",
+      "parkingNote": "navigating Brisbane CBD street parking",
+      "lucius": "Lucius Capital",
+      "luciusNote": "biggest one-man UI/UX/engineering work to date"
+    },
+    "allWriting": "More on Substack",
+    "sayHi": "Say hi at <emailLink>{{email}}</emailLink>, or find me on <githubLink>GitHub</githubLink>, <linkedinLink>LinkedIn</linkedinLink>, <xLink>X</xLink>, <instaLink>IG</instaLink>, <youtubeLink>YT</youtubeLink> and <substackLink>Substack</substackLink>.",
+    "videoTitle": "Sharing is caring, on YouTube"
   },
   "visitors": {
     "pageTitle": "MapMyVisitors",
@@ -122,7 +90,7 @@
       "skyDive": "Sky dive (without an instructor)",
       "campMilkyWay": "Camp and enjoy the Milky Way Galaxy",
       "everestBaseCamp": "Hike to Everest base camp + see the Hymalayas",
-      "chessBoxing": "Participate in a chess boxing match",
+      "chessBoxing": "Fight in a chessboxing match",
       "cuddleLions": "Cuddle lions",
       "rideHorse": "Ride horse",
       "buyHouseParents": "Buy a house for my parents to retire in Australia",
