@@ -144,88 +144,6 @@ code {
     @apply text-3xl font-bold mt-4 mb-8;
   }
 
-  .project-card {
-    @apply flex h-full min-h-0 flex-col rounded-xl p-4 text-left text-inherit no-underline transition-all duration-100 md:p-5;
-    background-color: var(--card-bg);
-    border: 1px solid var(--card-border);
-    box-shadow: var(--card-shadow), inset 0 1px 0 rgb(255 253 249 / 0.7);
-  }
-
-  .project-card:hover {
-    background-color: var(--card-bg-hover);
-    border-color: var(--card-border-hover);
-    box-shadow: var(--card-shadow-hover), inset 0 1px 0 rgb(255 253 249 / 0.85);
-  }
-
-  .project-card:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-
-  .project-card__media {
-    @apply relative mb-4 aspect-video w-full overflow-hidden rounded-lg;
-    border: 1px solid var(--card-border);
-    background-color: var(--page-bg);
-    box-shadow: inset 0 1px 2px rgb(60 40 20 / 0.08);
-  }
-
-  .project-card:hover .project-card__media {
-    border-color: var(--card-border-hover);
-  }
-
-  .project-card__image {
-    @apply h-full w-full object-cover transition-transform duration-300 ease-out;
-  }
-
-  .project-card:hover .project-card__image {
-    transform: scale(1.03);
-  }
-
-  .project-card__media-well {
-    @apply flex h-full w-full items-center justify-center text-4xl;
-    color: color-mix(in srgb, var(--ink) 48%, var(--featured-ember));
-  }
-
-  .project-card__title {
-    @apply mb-2 text-lg font-bold leading-snug text-base-content;
-  }
-
-  .project-card__excerpt {
-    @apply mb-4 text-base leading-relaxed text-base-content/75;
-  }
-
-  .project-card__actions {
-    @apply mt-auto flex flex-wrap items-center gap-2 pt-1;
-  }
-
-  .project-card__cta {
-    @apply inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg border px-3.5 text-sm font-medium no-underline transition-colors duration-100;
-    border-color: var(--card-border);
-    background-color: var(--page-bg-highlight);
-    color: var(--ink);
-  }
-
-  .project-card__cta:hover {
-    border-color: var(--card-border-hover);
-    background-color: var(--card-bg-hover);
-  }
-
-  .project-card__cta--primary {
-    border-color: color-mix(in srgb, var(--featured-glow) 28%, var(--card-border));
-    background-color: color-mix(in srgb, var(--featured-glow) 9%, var(--page-bg-highlight));
-    color: #b44510;
-  }
-
-  .project-card__cta--primary:hover {
-    border-color: color-mix(in srgb, var(--featured-glow) 42%, var(--card-border));
-    background-color: color-mix(in srgb, var(--featured-glow) 14%, var(--page-bg-highlight));
-  }
-
-  .project-card__cta:focus-visible {
-    outline: 2px solid var(--focus-ring);
-    outline-offset: 2px;
-  }
-
   .visitors-map-loader {
     @apply absolute inset-0 flex flex-col items-center justify-center gap-1 px-3;
     background: var(--map-ocean, #006fbe);
@@ -404,18 +322,22 @@ body {
   object-position: center 15%;
 }
 
-.home-hero h1 {
+.home-hero__name {
   grid-column: 1;
   grid-row: 1;
   position: relative;
-  /* White + difference: dark on the light page, light on the dark page, inverted over the photo. */
-  color: #fff;
-  mix-blend-mode: difference;
+  color: var(--fg);
   font-size: calc(55cqi / 3.03);
   line-height: 0.85;
   letter-spacing: -0.055em;
   font-weight: 700;
   padding-bottom: 4px;
+}
+
+/* The portrait starts 55% across the hero, so clip the copy to exactly that area. */
+.home-hero__name--over {
+  color: var(--accent);
+  clip-path: inset(0 0 0 55%);
 }
 
 .home p {
@@ -511,7 +433,101 @@ body {
   }
 }
 
-/* The shell is an isolated stacking context; the hero name's blend needs an opaque backdrop inside it. */
-.app-shell {
-  background-color: var(--page-bg);
+/* Projects page */
+.projects {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.projects h1 {
+  font-size: clamp(44px, 9vw, 72px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+  margin-top: 32px;
+}
+
+.projects-intro {
+  margin: 16px 0 56px;
+}
+
+.projects .soft {
+  color: var(--soft);
+}
+
+.project {
+  margin-bottom: 72px;
+}
+
+.project-shot {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  margin-bottom: 18px;
+  background: var(--card-bg);
+}
+
+.project-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  transition:
+    filter 0.4s ease,
+    transform 0.6s ease;
+}
+
+/* Black and white like the portrait; colour comes back on hover (only where hover exists). */
+@media (hover: hover) {
+  .project-shot img {
+    filter: grayscale(1);
+  }
+
+  .project:hover .project-shot img {
+    filter: none;
+    transform: scale(1.02);
+  }
+}
+
+.project h2 {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.project p {
+  margin-bottom: 4px;
+}
+
+.project-stack {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 10px;
+}
+
+.projects-archive-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 24px 0 14px;
+}
+
+.projects li {
+  padding: 6px 0;
+}
+
+.projects-more {
+  margin-top: 40px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-shot img {
+    transition: none;
+  }
 }

@@ -2,7 +2,7 @@
   "nav": {
     "home": "Home",
     "list100": "List 100",
-    "apps": "Side Projects",
+    "apps": "Projects",
     "career": "Career"
   },
   "footer": {
@@ -41,23 +41,56 @@
     "loading": "Dropping pins…"
   },
   "apps": {
-    "pageTitle": "Side Projects",
-    "checkItOut": "Check it out!",
-    "github": "GitHub",
-    "githubCardTitle": "More on GitHub",
-    "githubCardDescription": "See the projects I'm building and experimenting with on GitHub.",
+    "pageTitle": "Projects",
+    "intro": "Things Rodo built: for clients, for research, and for the sake of enjoying life.",
+    "archive": "Archive",
+    "retired": "retired",
+    "moreOnGithub": "More on GitHub",
+    "links": {
+      "live": "Live",
+      "github": "GitHub",
+      "paper": "Paper",
+      "slides": "Slides",
+      "awesomeList": "Awesome list",
+      "plugin": "Plugin page",
+      "open": "Open",
+      "source": "Source"
+    },
     "projects": {
-      "luciusCapital": {
+      "lucius": {
         "title": "Lucius Capital",
-        "description": "Designed and dev-ed the website for Lucius Capital."
+        "what": "Designed and built the Lucius Capital website end to end: UI/UX, front end and launch."
+      },
+      "paper": {
+        "title": "Graph-based personalised memory for LLM agents",
+        "what": "A survey of how LLM agents represent, evolve, retrieve and evaluate personalised memory as graphs. Accepted at ICKG 2026 and presented in Shenyang, China."
+      },
+      "vinikey": {
+        "title": "ViniKey",
+        "what": "An Omarchy bar widget for Vietnamese typing: switch EN/VI and Telex/VNI from a panel, on top of fcitx5 Bamboo.",
+        "result": "Published on the Omarchy plugin marketplace."
+      },
+      "parking": {
+        "title": "Brisbane Parking Finder",
+        "what": "Current-hour forecasts for Brisbane's paid street meters, checked against hours and clearways.",
+        "result": "Built on Brisbane City Council open data."
       },
       "timeIHaveLeft": {
-        "title": "Time I have left!",
-        "description": "Look at life from the 'percentage' perspective"
+        "title": "Time I Have Left",
+        "what": "Life as a progress bar: how much of it you have probably used, and how much is left.",
+        "result": "In English and Vietnamese."
       },
-      "brisbaneParkingFinder": {
-        "title": "Brisbane Parking Finder",
-        "description": "Find a free parking bay before you circle the block."
+      "website": {
+        "title": "This website",
+        "what": "A bilingual personal site with a generative ink-flow background."
+      },
+      "favStop": {
+        "title": "Fav Stop",
+        "what": "Real-time departures for your frequent bus stops."
+      },
+      "bitTracker": {
+        "title": "BitTracker",
+        "what": "An algorithmic crypto trading bot."
       }
     }
   },

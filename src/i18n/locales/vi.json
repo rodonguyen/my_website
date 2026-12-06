@@ -41,23 +41,56 @@
     "loading": "Đang ghim bản đồ…"
   },
   "apps": {
-    "pageTitle": "Dự án phụ",
-    "checkItOut": "Xem thử!",
-    "github": "GitHub",
-    "githubCardTitle": "Xem thêm trên GitHub",
-    "githubCardDescription": "Xem các dự án mình đang làm và thử nghiệm trên GitHub.",
+    "pageTitle": "Dự án",
+    "intro": "Những thứ Rodo làm: cho khách hàng, cho nghiên cứu, và để tận hưởng cuộc sống.",
+    "archive": "Lưu trữ",
+    "retired": "đã ngừng",
+    "moreOnGithub": "Xem thêm trên GitHub",
+    "links": {
+      "live": "Xem",
+      "github": "GitHub",
+      "paper": "Bài báo",
+      "slides": "Slides",
+      "awesomeList": "Awesome list",
+      "plugin": "Trang plugin",
+      "open": "Mở",
+      "source": "Mã nguồn"
+    },
     "projects": {
-      "luciusCapital": {
+      "lucius": {
         "title": "Lucius Capital",
-        "description": "Thiết kế và phát triển website cho Lucius Capital."
+        "what": "Thiết kế và xây dựng website Lucius Capital từ đầu đến cuối: UI/UX, front end và ra mắt."
+      },
+      "paper": {
+        "title": "Graph-based personalised memory for LLM agents",
+        "what": "Bài khảo sát về cách LLM agent biểu diễn, phát triển, truy xuất và đánh giá Graph-based Personalized Memory. Được chấp nhận tại ICKG 2026 và trình bày ở Thẩm Dương, Trung Quốc."
+      },
+      "vinikey": {
+        "title": "ViniKey",
+        "what": "Widget trên thanh Omarchy cho gõ tiếng Việt: chuyển EN/VI và Telex/VNI ngay trên panel, chạy trên fcitx5 Bamboo.",
+        "result": "Đã lên Omarchy plugin marketplace."
+      },
+      "parking": {
+        "title": "Brisbane Parking Finder",
+        "what": "Dự báo theo giờ cho các chỗ đỗ xe có đồng hồ ở Brisbane, có đối chiếu giờ hoạt động và giờ cấm đỗ.",
+        "result": "Dùng dữ liệu mở của Brisbane City Council."
       },
       "timeIHaveLeft": {
-        "title": "Thời gian còn lại!",
-        "description": "Nhìn cuộc sống từ góc nhìn 'phần trăm'"
+        "title": "Time I Have Left",
+        "what": "Cuộc đời dưới dạng thanh tiến trình: bạn đã dùng bao nhiêu và còn lại bao nhiêu.",
+        "result": "Có tiếng Anh và tiếng Việt."
       },
-      "brisbaneParkingFinder": {
-        "title": "Brisbane Parking Finder",
-        "description": "Tìm chỗ đậu xe trống trước khi phải chạy vòng quanh khu phố."
+      "website": {
+        "title": "Website này",
+        "what": "Trang cá nhân vibe-code"
+      },
+      "favStop": {
+        "title": "Fav Stop",
+        "what": "Giờ xe buýt theo thời gian thực cho các trạm bạn hay đi."
+      },
+      "bitTracker": {
+        "title": "BitTracker",
+        "what": "Bot giao dịch crypto theo thuật toán."
       }
     }
   },

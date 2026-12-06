@@ -10,7 +10,7 @@ export const changeWindowTitle = (path: string) => {
 	if (path === '/') {
 		document.title = 'Rodo'
 	} else if (path === '/apps') {
-		document.title = 'Side Projects'
+		document.title = 'Projects'
 	} else if (path === '/list100') {
 		document.title = 'List 100'
 	} else if (path === '/apps/timeihaveleft') {

@@ -57,12 +57,18 @@ const Home = () => {
 	return (
 		<div className="home site-w">
 			<header className="home-hero">
-				<h1>
+				<h1 className="home-hero__name">
 					Rodo
 					<br />
 					Nguyen
 				</h1>
 				<img src={portrait} alt="Rodo, arms crossed" width={900} height={1117} fetchPriority="high" />
+				{/* Same name again, clipped to the photo, so the part over the photo shows in the accent colour. */}
+				<div className="home-hero__name home-hero__name--over" aria-hidden="true">
+					Rodo
+					<br />
+					Nguyen
+				</div>
 			</header>
 
 			<p>
