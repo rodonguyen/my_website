@@ -1,0 +1,45 @@
+/*
+ * Staggered reveal (RevealGroup / RevealWord): each unit starts 55ms after the previous one,
+ * rises from 0.45em below over 1.5s and fades in over 0.9s, both ease-out-circ.
+ * Units wait, hidden, until their group is in view and gets [data-revealed].
+ */
+@keyframes reveal-rise {
+  from {
+    transform: translateY(0.45em);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.reveal {
+  --ease-out-circ: cubic-bezier(0.075, 0.82, 0.165, 1);
+  animation:
+    reveal-rise 1.5s var(--ease-out-circ) both,
+    reveal-fade 0.9s var(--ease-out-circ) both;
+  animation-delay: calc(var(--i, 0) * 55ms);
+  animation-play-state: paused;
+}
+
+.reveal--word {
+  display: inline-block;
+}
+
+[data-revealed] .reveal {
+  animation-play-state: running;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+  }
+}

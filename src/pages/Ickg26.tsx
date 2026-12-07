@@ -1,64 +1,88 @@
-import { useEffect } from 'react'
-import { FaGithub, FaRegFilePowerpoint, FaRegComments, FaRegEnvelope } from 'react-icons/fa6'
+import type { IconType } from 'react-icons'
+import { FaGithub, FaRegComments, FaRegEnvelope, FaRegFilePowerpoint } from 'react-icons/fa6'
+import { ALPHAXIV_PAPER_HREF, AWESOME_GRAPH_MEMORY_HREF, ICKG26_SLIDES_HREF } from '../data/links'
+import { usePageTitle } from '../hooks/useDocumentTitle'
 import { Hyperlink } from '../utils/utils'
 import posthog from '../posthog'
 
+type IckgResource =
+	| {
+			id: string
+			Icon: IconType
+			title: string
+			description: string
+			href: string
+			analyticsKey: 'paper' | 'awesome_repo' | 'slides'
+	  }
+	| {
+			id: string
+			Icon: IconType
+			title: string
+			description: string
+			href?: never
+			analyticsKey?: never
+	  }
+
+const ickgResources: readonly IckgResource[] = [
+	{
+		id: 'paper',
+		Icon: FaRegComments,
+		title: 'Paper on alphaXiv',
+		description: 'Discussion welcomed',
+		href: ALPHAXIV_PAPER_HREF,
+		analyticsKey: 'paper'
+	},
+	{
+		id: 'awesome_repo',
+		Icon: FaGithub,
+		title: 'Awesome Personalized Graph Memory',
+		description: 'Curated reading list on GitHub',
+		href: AWESOME_GRAPH_MEMORY_HREF,
+		analyticsKey: 'awesome_repo'
+	},
+	{
+		id: 'slides',
+		Icon: FaRegFilePowerpoint,
+		title: 'Conference slides',
+		description: 'PDF and PPTX on GitHub',
+		href: ICKG26_SLIDES_HREF,
+		analyticsKey: 'slides'
+	},
+	{
+		id: 'contact',
+		Icon: FaRegEnvelope,
+		title: 'Reach out to me',
+		description: 'rodonguyendd at gmail.com'
+	}
+]
+
 const Ickg26 = () => {
-	useEffect(() => {
-		document.title = 'ICKG 2026'
-	}, [])
+	usePageTitle('/ickg26')
 
 	return (
 		<div className="container mx-auto max-w-2xl px-4 py-8">
 			<h1 className="h1 text-center">ICKG 2026</h1>
 			<div className="project-card">
 				<ul className="flex flex-col gap-5">
-					<li className="flex items-start gap-3">
-						<FaRegComments aria-hidden="true" className="mt-1 shrink-0" />
-						<div>
-							<Hyperlink
-								href="https://www.alphaxiv.org/abs/2609.08599"
-								className="link font-semibold"
-								onClick={() => posthog.capture('ickg26_link_opened', { link: 'paper' })}
-							>
-								Paper on alphaXiv
-							</Hyperlink>
-							<p className="text-base-content/70">Discussion welcomed</p>
-						</div>
-					</li>
-					<li className="flex items-start gap-3">
-						<FaGithub aria-hidden="true" className="mt-1 shrink-0" />
-						<div>
-							<Hyperlink
-								href="https://github.com/icedpanda/awesome-personalized-graph-memory"
-								className="link font-semibold"
-								onClick={() => posthog.capture('ickg26_link_opened', { link: 'awesome_repo' })}
-							>
-								Awesome Personalized Graph Memory
-							</Hyperlink>
-							<p className="text-base-content/70">Curated reading list on GitHub</p>
-						</div>
-					</li>
-					<li className="flex items-start gap-3">
-						<FaRegFilePowerpoint aria-hidden="true" className="mt-1 shrink-0" />
-						<div>
-							<Hyperlink
-								href="https://github.com/icedpanda/awesome-personalized-graph-memory/tree/main/slides"
-								className="link font-semibold"
-								onClick={() => posthog.capture('ickg26_link_opened', { link: 'slides' })}
-							>
-								Conference slides
-							</Hyperlink>
-							<p className="text-base-content/70">PDF and PPTX on GitHub</p>
-						</div>
-					</li>
-					<li className="flex items-start gap-3">
-						<FaRegEnvelope aria-hidden="true" className="mt-1 shrink-0" />
-						<div>
-							<span className="font-semibold">Reach out to me</span>
-							<p className="text-base-content/70">rodonguyendd at gmail.com</p>
-						</div>
-					</li>
+					{ickgResources.map(({ id, Icon, title, description, href, analyticsKey }) => (
+						<li key={id} className="flex items-start gap-3">
+							<Icon aria-hidden="true" className="mt-1 shrink-0" />
+							<div>
+								{href ? (
+									<Hyperlink
+										href={href}
+										className="link font-semibold"
+										onClick={() => posthog.capture('ickg26_link_opened', { link: analyticsKey })}
+									>
+										{title}
+									</Hyperlink>
+								) : (
+									<span className="font-semibold">{title}</span>
+								)}
+								<p className="text-base-content/70">{description}</p>
+							</div>
+						</li>
+					))}
 				</ul>
 			</div>
 		</div>

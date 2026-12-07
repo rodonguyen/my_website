@@ -1,10 +1,10 @@
-import { changeWindowTitle } from '../utils/utils'
 import { useTranslation } from 'react-i18next'
 import MapMyVisitors from '../components/MapMyVisitors'
+import { usePageTitle } from '../hooks/useDocumentTitle'
 
 const Visitors = () => {
 	const { t } = useTranslation()
-	changeWindowTitle('/visitors')
+	usePageTitle('/visitors')
 
 	return (
 		<div className="container mt-8">

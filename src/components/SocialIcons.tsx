@@ -2,15 +2,18 @@ import React from 'react'
 import { FaLinkedin, FaInstagram, FaEnvelope, FaYoutube, FaXTwitter, FaGithub } from 'react-icons/fa6'
 import { BsSubstack } from 'react-icons/bs'
 import posthog from '../posthog'
+import {
+	EMAIL_ADDRESS,
+	EMAIL_HREF,
+	GITHUB_HREF,
+	INSTAGRAM_HREF,
+	LINKEDIN_HREF,
+	SUBSTACK_HREF,
+	X_HREF,
+	YOUTUBE_HREF
+} from '../data/links'
 
-export const INSTAGRAM_HREF = 'https://instagram.com/rodo.rodeo'
-export const YOUTUBE_HREF = 'https://youtube.com/@rodo.mp4'
-export const X_HREF = 'https://x.com/rodonguyen'
-export const SUBSTACK_HREF = 'https://rodonguyen.substack.com/'
-export const GITHUB_HREF = 'https://github.com/rodonguyen/'
-export const LINKEDIN_HREF = 'https://www.linkedin.com/in/rodonguyen/'
-export const EMAIL_HREF = 'mailto:rodonguyendd@gmail.com'
-export const EMAIL_ADDRESS = 'rodonguyendd@gmail.com'
+export { EMAIL_ADDRESS, EMAIL_HREF, GITHUB_HREF, INSTAGRAM_HREF, LINKEDIN_HREF, SUBSTACK_HREF, X_HREF, YOUTUBE_HREF }
 
 export type SocialLink = {
 	href: string
@@ -19,7 +22,7 @@ export type SocialLink = {
 	external?: boolean
 }
 
-export const socialLinks: SocialLink[] = [
+export const socialLinks: readonly SocialLink[] = [
 	{ href: X_HREF, label: 'X', Icon: FaXTwitter },
 	{ href: SUBSTACK_HREF, label: 'Substack', Icon: BsSubstack },
 	{ href: INSTAGRAM_HREF, label: 'Instagram', Icon: FaInstagram },

@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Trans, useTranslation } from 'react-i18next'
-import { Hyperlink } from '../utils/utils'
 import {
+	EMAIL_ADDRESS,
 	EMAIL_HREF,
 	GITHUB_HREF,
 	INSTAGRAM_HREF,
@@ -9,29 +9,27 @@ import {
 	SUBSTACK_HREF,
 	X_HREF,
 	YOUTUBE_HREF
-} from './SocialIcons'
-
-const EMAIL = EMAIL_HREF.replace('mailto:', '')
+} from '../data/links'
+import { externalSiteLink } from './SiteLink'
 
 const Footer = () => {
 	const { t } = useTranslation()
 	const year = new Date().getFullYear()
-	const ext = (href: string) => <Hyperlink href={href} className="site-link" />
 
 	return (
 		<footer className="site-footer site-w">
 			<p>
 				<Trans
 					i18nKey="home.sayHi"
-					values={{ email: EMAIL }}
+					values={{ email: EMAIL_ADDRESS }}
 					components={{
 						emailLink: <a href={EMAIL_HREF} className="site-link" />,
-						githubLink: ext(GITHUB_HREF),
-						linkedinLink: ext(LINKEDIN_HREF),
-						xLink: ext(X_HREF),
-						instaLink: ext(INSTAGRAM_HREF),
-						youtubeLink: ext(YOUTUBE_HREF),
-						substackLink: ext(SUBSTACK_HREF)
+						githubLink: externalSiteLink(GITHUB_HREF),
+						linkedinLink: externalSiteLink(LINKEDIN_HREF),
+						xLink: externalSiteLink(X_HREF),
+						instaLink: externalSiteLink(INSTAGRAM_HREF),
+						youtubeLink: externalSiteLink(YOUTUBE_HREF),
+						substackLink: externalSiteLink(SUBSTACK_HREF)
 					}}
 				/>
 			</p>

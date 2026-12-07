@@ -1,0 +1,72 @@
+html:root,
+body,
+.App {
+  background-color: var(--page-bg) !important;
+  background-image: var(--page-wash) !important;
+  background-repeat: no-repeat !important;
+  background-size: 160% 120% !important;
+  background-position: top center !important;
+  background-attachment: fixed !important;
+}
+
+/* Site chrome */
+body {
+  color: var(--fg);
+}
+
+.site-w {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-link {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.site-link:hover,
+.site-quiet:hover {
+  color: var(--accent);
+}
+
+.site-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  font-size: 15px;
+}
+
+.site-top nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px 18px;
+}
+
+.site-top button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.site-footer {
+  margin-top: 96px;
+  padding-bottom: 48px;
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.site-footer .soft {
+  margin-top: 24px;
+  font-size: 15px;
+  color: var(--soft);
+}
