@@ -27,6 +27,8 @@ const MapMyVisitors = () => {
 		if (!script) {
 			script = document.createElement('script')
 			script.id = MAP_SCRIPT_ID
+			script.async = true
+			script.referrerPolicy = 'strict-origin-when-cross-origin'
 			script.src = MAP_SRC
 			script.onerror = reveal
 			host.appendChild(script)

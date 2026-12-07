@@ -1,36 +1,141 @@
+import { sanitizeHttpUrl } from '../utils/safeUrl'
 import type { PostPreview } from './types'
 
 const DEFAULT_LIMIT = 4
+const MAX_LIMIT = 50
 const EXCERPT_LENGTH = 160
+const MAX_FEED_LENGTH = 2 * 1024 * 1024 // 2 MiB
 
-function extractTag(block: string, tag: string): string {
-	const cdataMatch = block.match(new RegExp(`<${tag}><!\\[CDATA\\[([\\s\\S]*?)\\]\\]></${tag}>`))
-	if (cdataMatch) return cdataMatch[1].trim()
+const NAMED_ENTITIES: Record<string, string> = {
+	amp: '&',
+	lt: '<',
+	gt: '>',
+	quot: '"',
+	apos: "'",
+	nbsp: ' ',
+	ndash: '–',
+	mdash: '—',
+	rsquo: "'",
+	lsquo: "'",
+	rdquo: '"',
+	ldquo: '"',
+	hellip: '…'
+}
 
-	const plainMatch = block.match(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`))
-	return plainMatch ? plainMatch[1].trim() : ''
+// Bounded quantifiers prevent excessive backtracking on malformed entity strings.
+const ENTITY_RE = /&(?:#(\d{1,7})|#x([0-9a-fA-F]{1,6})|([a-zA-Z]{2,12}));/g
+
+function decodeCodePoint(codePoint: number): string {
+	if (
+		!Number.isInteger(codePoint) ||
+		codePoint <= 0 ||
+		codePoint > 0x10ffff ||
+		(codePoint >= 0xd800 && codePoint <= 0xdfff)
+	) {
+		return ''
+	}
+	if (codePoint < 0x20 && codePoint !== 0x09 && codePoint !== 0x0a && codePoint !== 0x0d) {
+		return ''
+	}
+	if (codePoint === 0x7f) return ''
+	return String.fromCodePoint(codePoint)
+}
+
+function decodeEntities(text: string): string {
+	return text.replace(ENTITY_RE, (match, dec?: string, hex?: string, named?: string) => {
+		if (dec !== undefined) {
+			return decodeCodePoint(Number.parseInt(dec, 10))
+		}
+		if (hex !== undefined) {
+			return decodeCodePoint(Number.parseInt(hex, 16))
+		}
+		if (named !== undefined) {
+			return NAMED_ENTITIES[named.toLowerCase()] ?? match
+		}
+		return match
+	})
+}
+
+function unwrapCdata(raw: string): string {
+	const trimmed = raw.trim()
+	if (!trimmed.startsWith('<![CDATA[')) return trimmed
+	const end = trimmed.indexOf(']]>', 9)
+	if (end === -1) return trimmed.slice(9).trim()
+	return trimmed.slice(9, end).trim()
+}
+
+function stripTagsLinear(input: string): string {
+	const lower = input.toLowerCase()
+	let out = ''
+	let i = 0
+	const len = input.length
+
+	while (i < len) {
+		const open = input.indexOf('<', i)
+		if (open === -1) {
+			out += input.slice(i)
+			break
+		}
+		out += input.slice(i, open)
+		const close = input.indexOf('>', open + 1)
+		if (close === -1) {
+			break
+		}
+
+		const tagPrefix = lower.slice(open + 1, Math.min(close, open + 8))
+		if (tagPrefix === 'script' || /^script[\s/]/.test(tagPrefix)) {
+			const endTag = lower.indexOf('</script', close + 1)
+			if (endTag === -1) break
+			const endClose = input.indexOf('>', endTag + 8)
+			if (endClose === -1) break
+			i = endClose + 1
+			continue
+		}
+		if (tagPrefix === 'style' || /^style[\s/]/.test(tagPrefix)) {
+			const endTag = lower.indexOf('</style', close + 1)
+			if (endTag === -1) break
+			const endClose = input.indexOf('>', endTag + 7)
+			if (endClose === -1) break
+			i = endClose + 1
+			continue
+		}
+
+		i = close + 1
+	}
+
+	return out
+}
+
+function extractTag(block: string, tag: 'title' | 'link' | 'pubDate' | 'description'): string {
+	const openToken = `<${tag}>`
+	const closeToken = `</${tag}>`
+	const start = block.indexOf(openToken)
+	if (start === -1) return ''
+	const contentStart = start + openToken.length
+	const end = block.indexOf(closeToken, contentStart)
+	if (end === -1) return ''
+	return unwrapCdata(block.slice(contentStart, end))
 }
 
 function decodeHtml(text: string): string {
-	return text
-		.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-		.replace(/<[^>]+>/g, '')
-		.replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
-		.replace(/&#x([0-9a-f]+);/gi, (_, code) => String.fromCharCode(parseInt(code, 16)))
-		.replace(/&amp;/g, '&')
-		.replace(/&lt;/g, '<')
-		.replace(/&gt;/g, '>')
-		.replace(/&quot;/g, '"')
-		.replace(/&#8217;/g, "'")
-		.replace(/&#8211;/g, '–')
-		.replace(/&#8212;/g, '—')
-		.replace(/\s+/g, ' ')
-		.trim()
+	let cleaned = text
+	while (cleaned.includes('<![CDATA[')) {
+		const start = cleaned.indexOf('<![CDATA[')
+		const end = cleaned.indexOf(']]>', start + 9)
+		if (end === -1) {
+			cleaned = cleaned.slice(0, start) + cleaned.slice(start + 9)
+			break
+		}
+		cleaned = cleaned.slice(0, start) + cleaned.slice(start + 9, end) + cleaned.slice(end + 3)
+	}
+
+	return decodeEntities(stripTagsLinear(cleaned)).replace(/\s+/g, ' ').trim()
 }
 
 function formatDate(pubDate: string): string {
+	if (!pubDate) return ''
 	const parsed = new Date(pubDate)
-	if (Number.isNaN(parsed.getTime())) return pubDate
+	if (Number.isNaN(parsed.getTime())) return ''
 	return parsed.toISOString().slice(0, 10)
 }
 
@@ -40,20 +145,59 @@ function truncate(text: string, maxLength: number): string {
 }
 
 function extractEnclosure(block: string): string {
-	const match = block.match(/<enclosure[^>]*\burl="([^"]+)"/i)
-	return match?.[1] ?? ''
+	const lower = block.toLowerCase()
+	let searchFrom = 0
+
+	while (searchFrom < lower.length) {
+		const start = lower.indexOf('<enclosure', searchFrom)
+		if (start === -1) return ''
+		const nextChar = lower[start + 10]
+		if (nextChar !== undefined && !/[\s/>]/.test(nextChar)) {
+			searchFrom = start + 10
+			continue
+		}
+		const end = block.indexOf('>', start + 10)
+		if (end === -1) return ''
+
+		const tagText = block.slice(start, end + 1)
+		const urlMatch = tagText.match(/\burl\s*=\s*(?:"([^"]*)"|'([^']*)')/i)
+		const rawUrl = urlMatch?.[1] ?? urlMatch?.[2] ?? ''
+		return sanitizeHttpUrl(decodeEntities(rawUrl))
+	}
+
+	return ''
 }
 
 export function parseSubstackRss(xml: string, limit = DEFAULT_LIMIT): PostPreview[] {
-	const items = xml.match(/<item>[\s\S]*?<\/item>/g) ?? []
+	if (typeof xml !== 'string' || xml.length === 0) return []
+	if (!Number.isFinite(limit) || limit <= 0) return []
 
-	return items.slice(0, limit).map((item) => {
+	const boundedLimit = Math.min(Math.floor(limit), MAX_LIMIT)
+	const boundedXml = xml.length > MAX_FEED_LENGTH ? xml.slice(0, MAX_FEED_LENGTH) : xml
+
+	const posts: PostPreview[] = []
+	let cursor = 0
+
+	while (posts.length < boundedLimit && cursor < boundedXml.length) {
+		const itemStart = boundedXml.indexOf('<item>', cursor)
+		if (itemStart === -1) break
+		const contentStart = itemStart + 6
+		const itemEnd = boundedXml.indexOf('</item>', contentStart)
+		if (itemEnd === -1) break
+
+		cursor = itemEnd + 7
+		const item = boundedXml.slice(contentStart, itemEnd)
+
+		const url = sanitizeHttpUrl(decodeEntities(extractTag(item, 'link')))
+		if (!url) continue
+
 		const title = decodeHtml(extractTag(item, 'title'))
-		const url = extractTag(item, 'link')
 		const date = formatDate(extractTag(item, 'pubDate'))
 		const excerpt = truncate(decodeHtml(extractTag(item, 'description')), EXCERPT_LENGTH)
 		const coverImage = extractEnclosure(item)
 
-		return { title, url, date, excerpt, coverImage }
-	})
+		posts.push({ title, url, date, excerpt, coverImage })
+	}
+
+	return posts
 }

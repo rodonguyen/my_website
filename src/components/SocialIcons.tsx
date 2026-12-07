@@ -2,6 +2,7 @@ import React from 'react'
 import { FaLinkedin, FaInstagram, FaEnvelope, FaYoutube, FaXTwitter, FaGithub } from 'react-icons/fa6'
 import { BsSubstack } from 'react-icons/bs'
 import posthog from '../posthog'
+import { sanitizeHref } from '../utils/safeUrl'
 
 export const INSTAGRAM_HREF = 'https://instagram.com/rodo.rodeo'
 export const YOUTUBE_HREF = 'https://youtube.com/@rodo.mp4'
@@ -39,7 +40,7 @@ const SocialIcons: React.FC<{ className?: string }> = ({ className }) => {
 			{socialLinks.map(({ href, label, Icon, external = true }) => (
 				<a
 					key={label}
-					href={href}
+					href={sanitizeHref(href)}
 					aria-label={label}
 					className={socialIconClass}
 					onClick={() => posthog.capture('social_link_opened', { platform: label.toLowerCase() })}
