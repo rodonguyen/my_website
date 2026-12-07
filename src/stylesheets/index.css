@@ -28,7 +28,6 @@
 
 :root {
   --page-bg: #f3f1ec;
-  --page-bg-highlight: #f3f1ec;
   --fg: #111111;
   --soft: #77736c;
   --accent: #d8432b;
@@ -37,20 +36,14 @@
   --card-border: #dcd8cf;
   --card-border-hover: #b9b4a9;
   --page-rule: #d9d5cc;
-  --card-shadow: none;
-  --card-shadow-hover: none;
-  --focus-ring: var(--accent);
-  --paper: var(--page-bg);
   --ink: #1a1a1a;
   --timeline-axis: color-mix(in srgb, var(--ink) 10%, var(--page-rule));
-  --page-wash: none;
 }
 
 /* Dark: follows the system unless the nav toggle pinned a theme on <html data-theme>. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --page-bg: #0f0f0e;
-    --page-bg-highlight: #0f0f0e;
     --fg: #ecebe6;
     --soft: #8a877f;
     --accent: #ff6247;
@@ -65,7 +58,6 @@
 
 :root[data-theme="dark"] {
   --page-bg: #0f0f0e;
-  --page-bg-highlight: #0f0f0e;
   --fg: #ecebe6;
   --soft: #8a877f;
   --accent: #ff6247;
@@ -90,10 +82,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-.bg-page {
-  background-color: transparent;
-}
-
 .ink-flow-atmosphere {
   position: fixed;
   inset: 0;
@@ -101,10 +89,6 @@ body {
   pointer-events: none;
   width: 100%;
   height: 100%;
-}
-
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 
 /* Custom component layers */
@@ -119,13 +103,11 @@ code {
     @apply w-full my-4 p-4 md:p-5 border rounded-xl text-left text-base transition-all duration-100;
     background-color: var(--card-bg);
     border-color: var(--card-border);
-    box-shadow: var(--card-shadow);
   }
 
   .custom-card:hover {
     background-color: var(--card-bg-hover);
     border-color: var(--card-border-hover);
-    box-shadow: var(--card-shadow-hover);
   }
 
   .timeline {
@@ -199,8 +181,7 @@ code {
 
 @layer utilities {
 
-  .link,
-  a.underline {
+  .link {
     text-decoration-thickness: 0.8px;
     text-underline-offset: 0.16em;
     text-decoration-color: color-mix(in srgb, currentColor 42%, transparent);
@@ -240,11 +221,6 @@ html:root,
 body,
 .App {
   background-color: var(--page-bg) !important;
-  background-image: var(--page-wash) !important;
-  background-repeat: no-repeat !important;
-  background-size: 160% 120% !important;
-  background-position: top center !important;
-  background-attachment: fixed !important;
 }
 /* Site chrome + home */
 body {

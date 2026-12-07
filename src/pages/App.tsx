@@ -2,7 +2,6 @@ import NavBar from '../components/NavBar'
 import Home from './Home'
 import Footer from '../components/Footer'
 import InkFlowAtmosphere from '../components/PageAtmosphere/InkFlowAtmosphere'
-import '../stylesheets/App.css'
 
 import { Suspense, lazy } from 'react'
 import { Outlet, BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'

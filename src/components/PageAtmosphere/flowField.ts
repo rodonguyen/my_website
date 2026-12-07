@@ -1,7 +1,7 @@
 export type Vec2 = { x: number; y: number }
 
 /** Deterministic 0–1 hash. Good enough for a studio field; no simplex. */
-export function hashNoise(x: number, y: number): number {
+function hashNoise(x: number, y: number): number {
 	const n = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123
 	return n - Math.floor(n)
 }
@@ -22,7 +22,7 @@ export function fieldAngle(x: number, y: number, time: number): number {
 	return a * 0.92 + b * 0.52 + c * 0.38 + wobble
 }
 
-export function fieldVector(x: number, y: number, time: number, speed: number): Vec2 {
+function fieldVector(x: number, y: number, time: number, speed: number): Vec2 {
 	const ang = fieldAngle(x, y, time)
 	return { x: Math.cos(ang) * speed, y: Math.sin(ang) * speed }
 }

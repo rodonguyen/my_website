@@ -1,13 +1,10 @@
 {
   "nav": {
-    "home": "Home",
     "list100": "List 100",
     "apps": "Projects",
     "career": "Career"
   },
   "footer": {
-    "pages": "Pages",
-    "socialMedia": "Social media",
     "visitors": "MapMyVisitors",
     "copyright": "© {{year}} Rodo."
   },
@@ -37,7 +34,6 @@
   },
   "visitors": {
     "pageTitle": "MapMyVisitors",
-    "mapTitle": "Visit tracker",
     "loading": "Dropping pins…"
   },
   "apps": {

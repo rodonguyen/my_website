@@ -23,7 +23,7 @@ let client: PostHog | null = null
 // Events fired before posthog-js finishes loading are replayed in order once it is ready.
 const pending: Array<() => void> = []
 
-export function capture(...args: CaptureArgs) {
+function capture(...args: CaptureArgs) {
 	if (client) {
 		client.capture(...args)
 		return
