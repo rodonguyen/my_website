@@ -9,7 +9,6 @@ import {
 	INSTAGRAM_HREF,
 	LLM_AGENTS_HREF,
 	LUCIUS_HREF,
-	PAPER_HREF,
 	PARKING_HREF,
 	SUBSTACK_HREF,
 	VINIKEY_HREF,
@@ -73,7 +72,7 @@ const Home = () => {
 					<Trans i18nKey="home.intro1" components={{ agentsLink: externalSiteLink(LLM_AGENTS_HREF) }} />
 				</p>
 				<p className="reveal">
-					<Trans i18nKey="home.intro2" components={{ oneLink: externalSiteLink(PAPER_HREF) }} />
+					<Trans i18nKey="home.intro2" components={{ oneLink: <Link to="/ickg26" className="site-link" /> }} />
 				</p>
 				<p className="reveal">
 					<Trans

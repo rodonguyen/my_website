@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Trans, useTranslation } from 'react-i18next'
 import {
@@ -12,13 +13,24 @@ import {
 } from '../data/links'
 import { externalSiteLink } from './SiteLink'
 
-const Footer = () => {
+const Footer = ({ highlightKey = 0 }: { highlightKey?: number }) => {
 	const { t } = useTranslation()
 	const year = new Date().getFullYear()
+	const [highlighted, setHighlighted] = useState(false)
+
+	useEffect(() => {
+		if (highlightKey === 0) return
+		setHighlighted(true)
+		const timer = window.setTimeout(() => setHighlighted(false), 2100)
+		return () => window.clearTimeout(timer)
+	}, [highlightKey])
 
 	return (
-		<footer className="site-footer site-w">
-			<p>
+		<footer id="contact" className="site-footer site-w">
+			<p
+				key={highlightKey}
+				className={highlighted ? 'site-footer__contact site-footer__contact--highlight' : 'site-footer__contact'}
+			>
 				<Trans
 					i18nKey="home.sayHi"
 					values={{ email: EMAIL_ADDRESS }}

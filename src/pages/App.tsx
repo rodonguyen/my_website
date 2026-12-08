@@ -3,7 +3,7 @@ import Home from './Home'
 import Footer from '../components/Footer'
 import InkFlowAtmosphere from '../components/PageAtmosphere/InkFlowAtmosphere'
 
-import { Suspense, lazy } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import { Outlet, BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 const List100 = lazy(() => import('./List100'))
 const TimeIHaveLeft = lazy(() => import('./TimeIHaveLeft'))
@@ -23,17 +23,28 @@ function RouteFallback() {
 }
 
 function AppShell() {
+	const [contactHighlightKey, setContactHighlightKey] = useState(0)
+
+	const handleContactClick = () => {
+		const footer = document.getElementById('contact')
+		if (footer) {
+			const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+			footer.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'end' })
+		}
+		setContactHighlightKey((count) => count + 1)
+	}
+
 	return (
 		<div className="app-shell relative isolate flex min-h-screen flex-col">
 			<InkFlowAtmosphere />
-			<NavBar />
+			<NavBar onContactClick={handleContactClick} />
 			<div className="relative flex min-h-0 flex-1 flex-col">
 				<div className="flex-1">
 					<Suspense fallback={<RouteFallback />}>
 						<Outlet />
 					</Suspense>
 				</div>
-				<Footer />
+				<Footer highlightKey={contactHighlightKey} />
 			</div>
 		</div>
 	)

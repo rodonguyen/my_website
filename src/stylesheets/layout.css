@@ -30,7 +30,7 @@ body {
 
 .site-top {
   position: relative;
-  z-index: 2;
+  z-index: 20;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -44,6 +44,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
+  align-items: center;
   gap: 4px 18px;
 }
 
@@ -51,6 +52,84 @@ body {
   font: inherit;
   color: inherit;
   cursor: pointer;
+}
+
+.site-nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.site-nav-menu__controls {
+  display: contents;
+}
+
+.site-nav__lang {
+  order: 1;
+}
+
+.site-nav__contact {
+  order: 2;
+}
+
+.site-nav__theme {
+  order: 3;
+}
+
+@media (max-width: 639px) {
+  .site-nav__lang,
+  .site-nav__contact,
+  .site-nav__theme {
+    order: 0;
+  }
+
+  .site-nav-toggle {
+    display: inline-flex;
+  }
+
+  .site-top nav {
+    display: none;
+    position: absolute;
+    top: calc(100% - 8px);
+    right: 16px;
+    min-width: 190px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2px;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid var(--card-border);
+    background-color: var(--card-bg);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  }
+
+  .site-top nav.site-nav--open {
+    display: flex;
+  }
+
+  .site-top nav > a,
+  .site-top nav > button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 8px 10px;
+    border-radius: 8px;
+  }
+
+  .site-top nav > a:hover,
+  .site-top nav > button:hover {
+    background-color: var(--card-bg-hover);
+  }
+
+  .site-nav-menu__controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+    padding: 8px 10px 4px;
+    border-top: 1px solid var(--page-rule);
+  }
 }
 
 .site-footer {
@@ -64,4 +143,41 @@ body {
   margin-top: 24px;
   font-size: 15px;
   color: var(--soft);
+}
+
+.site-footer__contact {
+  margin: -10px -14px;
+  padding: 10px 14px;
+  border-radius: 10px;
+}
+
+.site-footer__contact--highlight {
+  animation: contact-highlight 2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes contact-highlight {
+  0% {
+    background-color: transparent;
+    box-shadow: 0 0 0 1px transparent;
+  }
+  20% {
+    background-color: color-mix(in srgb, var(--accent) 10%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent);
+  }
+  55% {
+    background-color: color-mix(in srgb, var(--accent) 7%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent);
+  }
+  100% {
+    background-color: transparent;
+    box-shadow: 0 0 0 1px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-footer__contact--highlight {
+    animation: none;
+    background-color: color-mix(in srgb, var(--accent) 9%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
+  }
 }
