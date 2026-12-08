@@ -7,14 +7,13 @@
  * render-blocking stylesheet changed size depending on what else was checked
  * out. Naming the sources keeps the stylesheet a function of the application.
  *
- * The extension list is the application's own source, not just the tsx files
- * that render today: an unimported .jsx file in this repo already needed it,
- * and a silent missing source is a missing rule. Both the test files and the
- * test setup file are excluded by name. Class names composed at runtime, or
- * carried inside a translation string, still have to be listed here by hand.
+ * Restricting scanning to the application's TypeScript sources and index.html
+ * keeps test files and test setup excluded by name. Class names composed at
+ * runtime, or carried inside a translation string, still have to be listed
+ * here by hand.
  */
 @source '../../index.html';
-@source '../**/*.{ts,tsx,js,jsx,mjs,cjs}';
+@source '../**/*.{ts,tsx}';
 @source not '../**/*.test.{ts,tsx}';
 @source not '../setupTests.ts';
 
@@ -110,7 +109,7 @@ code {
 /* Custom component layers */
 @layer components {
   .container {
-    @apply mx-auto md:px-10 px-4 !max-w-[800px];
+    @apply mx-auto md:px-10 px-4 max-w-[800px]!;
   }
 
   .custom-card {

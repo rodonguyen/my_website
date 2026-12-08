@@ -112,7 +112,7 @@ const TimeIHaveLeft = () => {
 				<input
 					type="date"
 					name="dob"
-					className="input input-bordered w-40 my-2"
+					className="input w-40 my-2"
 					title="Select your date of birth"
 					min="1900-01-01"
 					max="2100-01-01"
