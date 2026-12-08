@@ -1,13 +1,10 @@
 {
   "nav": {
-    "home": "Trang chủ",
     "list100": "Danh sách 100",
     "apps": "Dự án",
     "career": "Sự nghiệp"
   },
   "footer": {
-    "pages": "Trang",
-    "socialMedia": "Liên kết mạng xã hội",
     "visitors": "MapMyVisitors",
     "copyright": "© {{year}} Rodo."
   },
@@ -37,7 +34,6 @@
   },
   "visitors": {
     "pageTitle": "MapMyVisitors",
-    "mapTitle": "Visit tracker",
     "loading": "Đang ghim bản đồ…"
   },
   "apps": {
