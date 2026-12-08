@@ -1,4 +1,5 @@
 import type { CaptureOptions, EventName, PostHog, Properties } from 'posthog-js'
+import { installLinkClickTracking } from './posthogLinkClick'
 import { sanitizeHttpUrl } from './utils/safeUrl'
 
 const MAX_PENDING_EVENTS = 50
@@ -63,7 +64,12 @@ async function load() {
 }
 
 // Load analytics after the page is idle so posthog-js stays off the critical path.
+// The click listener starts immediately so early clicks stay in the pending queue.
 if (enabled) {
+	installLinkClickTracking((properties) => {
+		capture('link_clicked', properties)
+	})
+
 	const schedule: IdleRequestCallback = () => {
 		void load()
 	}
