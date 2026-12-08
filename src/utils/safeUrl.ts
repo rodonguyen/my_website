@@ -2,6 +2,20 @@ const HTTP_PROTOCOLS = new Set(['http:', 'https:'])
 const LINK_PROTOCOLS = new Set(['http:', 'https:', 'mailto:'])
 const CONTROL_CHARS_RE = /[\u0000-\u001f\u007f]/
 
+function parseSafeAbsoluteUrl(trimmed: string, allowedProtocols: ReadonlySet<string>): string | undefined {
+	let parsed: URL
+	try {
+		parsed = new URL(trimmed)
+	} catch {
+		return undefined
+	}
+
+	if (!allowedProtocols.has(parsed.protocol)) return undefined
+	if (HTTP_PROTOCOLS.has(parsed.protocol) && (parsed.username || parsed.password)) return undefined
+
+	return parsed.href
+}
+
 /**
  * Validates and normalizes an absolute http/https URL.
  * Rejects control characters, non-HTTP(S) schemes (javascript:, data:, file:, etc.),
@@ -12,17 +26,7 @@ export function sanitizeHttpUrl(raw: string | undefined | null): string {
 	const trimmed = raw.trim()
 	if (!trimmed || CONTROL_CHARS_RE.test(trimmed)) return ''
 
-	let parsed: URL
-	try {
-		parsed = new URL(trimmed)
-	} catch {
-		return ''
-	}
-
-	if (!HTTP_PROTOCOLS.has(parsed.protocol)) return ''
-	if (parsed.username || parsed.password) return ''
-
-	return parsed.href
+	return parseSafeAbsoluteUrl(trimmed, HTTP_PROTOCOLS) ?? ''
 }
 
 /**
@@ -44,17 +48,7 @@ export function sanitizeHref(raw: string | undefined | null): string | undefined
 		return trimmed
 	}
 
-	let parsed: URL
-	try {
-		parsed = new URL(trimmed)
-	} catch {
-		return undefined
-	}
-
-	if (!LINK_PROTOCOLS.has(parsed.protocol)) return undefined
-	if (HTTP_PROTOCOLS.has(parsed.protocol) && (parsed.username || parsed.password)) return undefined
-
-	return parsed.href
+	return parseSafeAbsoluteUrl(trimmed, LINK_PROTOCOLS)
 }
 
 /**

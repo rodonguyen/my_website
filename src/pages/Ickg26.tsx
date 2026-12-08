@@ -1,6 +1,6 @@
 import type { IconType } from 'react-icons'
 import { FaGithub, FaRegComments, FaRegEnvelope, FaRegFilePowerpoint } from 'react-icons/fa6'
-import { ALPHAXIV_PAPER_HREF, AWESOME_GRAPH_MEMORY_HREF, ICKG26_SLIDES_HREF } from '../data/links'
+import { ALPHAXIV_PAPER_HREF, AWESOME_GRAPH_MEMORY_HREF, EMAIL_ADDRESS, ICKG26_SLIDES_HREF } from '../data/links'
 import { usePageTitle } from '../hooks/useDocumentTitle'
 import { Hyperlink } from '../utils/utils'
 import posthog from '../posthog'
@@ -52,7 +52,7 @@ const ickgResources: readonly IckgResource[] = [
 		id: 'contact',
 		Icon: FaRegEnvelope,
 		title: 'Reach out to me',
-		description: 'rodonguyendd at gmail.com'
+		description: EMAIL_ADDRESS.replace('@', ' at ')
 	}
 ]
 

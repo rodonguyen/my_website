@@ -64,6 +64,22 @@ function unwrapCdata(raw: string): string {
 	return trimmed.slice(9, end).trim()
 }
 
+const SKIP_BLOCK_TAGS = ['script', 'style'] as const
+
+function findBlockTagEnd(input: string, lower: string, open: number, close: number): number | null {
+	for (const tag of SKIP_BLOCK_TAGS) {
+		const prefix = lower.slice(open + 1, Math.min(close, open + 1 + tag.length + 1))
+		if (prefix === tag || (prefix.startsWith(tag) && /[\s/]/.test(prefix[tag.length]))) {
+			const closeToken = `</${tag}`
+			const endTag = lower.indexOf(closeToken, close + 1)
+			if (endTag === -1) return input.length
+			const endClose = input.indexOf('>', endTag + closeToken.length)
+			return endClose === -1 ? input.length : endClose + 1
+		}
+	}
+	return null
+}
+
 function stripTagsLinear(input: string): string {
 	const lower = input.toLowerCase()
 	let out = ''
@@ -82,25 +98,8 @@ function stripTagsLinear(input: string): string {
 			break
 		}
 
-		const tagPrefix = lower.slice(open + 1, Math.min(close, open + 8))
-		if (tagPrefix === 'script' || /^script[\s/]/.test(tagPrefix)) {
-			const endTag = lower.indexOf('</script', close + 1)
-			if (endTag === -1) break
-			const endClose = input.indexOf('>', endTag + 8)
-			if (endClose === -1) break
-			i = endClose + 1
-			continue
-		}
-		if (tagPrefix === 'style' || /^style[\s/]/.test(tagPrefix)) {
-			const endTag = lower.indexOf('</style', close + 1)
-			if (endTag === -1) break
-			const endClose = input.indexOf('>', endTag + 7)
-			if (endClose === -1) break
-			i = endClose + 1
-			continue
-		}
-
-		i = close + 1
+		const blockEnd = findBlockTagEnd(input, lower, open, close)
+		i = blockEnd ?? close + 1
 	}
 
 	return out

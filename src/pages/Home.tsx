@@ -49,20 +49,22 @@ const Home = () => {
 	const { t, i18n } = useTranslation()
 	usePageTitle('/')
 
+	const heroName = (
+		<>
+			<RevealWord index={0}>Rodo</RevealWord>
+			<br />
+			<RevealWord index={1}>Nguyen</RevealWord>
+		</>
+	)
+
 	return (
 		<div className="home site-w">
 			<RevealGroup as="header" className="home-hero">
-				<h1 className="home-hero__name">
-					<RevealWord index={0}>Rodo</RevealWord>
-					<br />
-					<RevealWord index={1}>Nguyen</RevealWord>
-				</h1>
+				<h1 className="home-hero__name">{heroName}</h1>
 				<img src={portrait} alt="Rodo, arms crossed" width={900} height={1117} fetchPriority="high" />
 				{/* Same name again, clipped to the photo, so the part over the photo shows in the accent colour. */}
 				<div className="home-hero__name home-hero__name--over" aria-hidden="true">
-					<RevealWord index={0}>Rodo</RevealWord>
-					<br />
-					<RevealWord index={1}>Nguyen</RevealWord>
+					{heroName}
 				</div>
 			</RevealGroup>
 

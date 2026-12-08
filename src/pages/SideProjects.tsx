@@ -9,20 +9,17 @@ import posthog from '../posthog'
 const trackProjectOpen = (project: string, link: string) =>
 	posthog.capture('project_opened', { project, link_type: link })
 
+const linkTargetProps = (link: ProjectLink) => (link.internal ? { to: link.href } : { href: link.href })
+
 const SideProjects = () => {
 	const { t, i18n } = useTranslation()
 	usePageTitle('/apps')
 
 	const renderProjectLink = (projectKey: string, link: ProjectLink) => {
 		const label = t(`apps.links.${link.label}`)
-		const onClick = () => trackProjectOpen(projectKey, link.label)
-		return link.internal ? (
-			<SiteLink key={link.label} to={link.href} onClick={onClick}>
-				{label}
-			</SiteLink>
-		) : (
-			<SiteLink key={link.label} href={link.href} onClick={onClick}>
-				{label} ↗
+		return (
+			<SiteLink key={link.label} {...linkTargetProps(link)} onClick={() => trackProjectOpen(projectKey, link.label)}>
+				{link.internal ? label : `${label} ↗`}
 			</SiteLink>
 		)
 	}
@@ -34,19 +31,11 @@ const SideProjects = () => {
 
 			{projects.map((project) => {
 				const primary = project.links[0]
-				const image = <img src={project.image} alt="" loading="lazy" decoding="async" />
-				const shotProps = { className: 'project-shot', tabIndex: -1, 'aria-hidden': true as const }
 				return (
 					<article key={project.key} className="project">
-						{primary.internal ? (
-							<SiteLink to={primary.href} {...shotProps}>
-								{image}
-							</SiteLink>
-						) : (
-							<SiteLink href={primary.href} {...shotProps}>
-								{image}
-							</SiteLink>
-						)}
+						<SiteLink {...linkTargetProps(primary)} className="project-shot" tabIndex={-1} aria-hidden>
+							<img src={project.image} alt="" loading="lazy" decoding="async" />
+						</SiteLink>
 						<h2>
 							{t(`apps.projects.${project.key}.title`)}
 							{project.year ? <span className="soft"> {project.year}</span> : null}
