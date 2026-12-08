@@ -13,6 +13,7 @@
   container-type: inline-size;
   display: grid;
   align-items: end;
+  isolation: isolate;
   padding: 32px 0 64px;
 }
 
@@ -26,6 +27,8 @@
 .home-hero img {
   grid-column: 1;
   grid-row: 1;
+  position: relative;
+  z-index: 1;
   justify-self: end;
   width: var(--photo);
   aspect-ratio: 4 / 5;
@@ -37,6 +40,7 @@
   grid-column: 1;
   grid-row: 1;
   position: relative;
+  z-index: 0;
   color: var(--fg);
   font-size: calc(55cqi / 3.03);
   line-height: 0.85;
@@ -45,9 +49,22 @@
   padding-bottom: 4px;
 }
 
-/* Clip the copy to exactly the portrait's area, so only the part over the photo turns red. */
+/*
+ * Two-layer blend clipped to the portrait:
+ * difference(#d8435e) + color-dodge(#9e0000) maps the ~53% gray studio backdrop back to brand red (#d8432b),
+ * while letting bright sleeve and dark arm pixels negate into cyan/crimson along the arm contour.
+ */
 .home-hero__name--over {
-  color: var(--accent);
+  z-index: 2;
+  color: #d8435e;
+  mix-blend-mode: difference;
+  clip-path: inset(0 0 0 calc(100cqi - var(--photo)));
+}
+
+.home-hero__name--over-dodge {
+  z-index: 3;
+  color: #9e0000;
+  mix-blend-mode: color-dodge;
   clip-path: inset(0 0 0 calc(100cqi - var(--photo)));
 }
 
