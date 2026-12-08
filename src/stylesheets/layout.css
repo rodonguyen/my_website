@@ -34,7 +34,6 @@ body {
   z-index: 20;
   background-color: var(--nav-bg);
   backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
 }
 
 .site-top {
