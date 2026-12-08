@@ -106,7 +106,7 @@ export const list100Items: readonly List100Item[] = [
 	{ key: 'askStrangerOut', status: 'todo' },
 	{ key: 'fullMarathon', status: 'todo' },
 	{ key: 'muscular70kg', status: 'todo' },
-	{ key: 'masterVim', status: 'done', noteKey: 'masterVimNote' },
+	{ key: 'masterVim', status: 'done' },
 	{ key: 'connect10Founders', status: 'todo' },
 	{ key: 'walkMoon', status: 'todo' },
 	{ key: 'swimSpace', status: 'todo' },
