@@ -28,9 +28,17 @@ body {
   color: var(--accent);
 }
 
+.site-top-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background-color: var(--nav-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
 .site-top {
   position: relative;
-  z-index: 20;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -158,26 +166,21 @@ body {
 @keyframes contact-highlight {
   0% {
     background-color: transparent;
-    box-shadow: 0 0 0 1px transparent;
   }
   20% {
-    background-color: color-mix(in srgb, var(--accent) 10%, transparent);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 26%, transparent);
+    background-color: var(--contact-highlight-bg);
   }
   55% {
-    background-color: color-mix(in srgb, var(--accent) 7%, transparent);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 16%, transparent);
+    background-color: var(--contact-highlight-bg);
   }
   100% {
     background-color: transparent;
-    box-shadow: 0 0 0 1px transparent;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .site-footer__contact--highlight {
     animation: none;
-    background-color: color-mix(in srgb, var(--accent) 9%, transparent);
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 24%, transparent);
+    background-color: var(--contact-highlight-bg);
   }
 }

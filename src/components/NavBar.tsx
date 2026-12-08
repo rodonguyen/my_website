@@ -41,39 +41,41 @@ const NavBar = ({ onContactClick }: { onContactClick?: () => void }) => {
 	}
 
 	return (
-		<div ref={headerRef} className="site-top site-w">
-			<Link to="/" className="site-quiet font-bold">
-				Rodo
-			</Link>
-			<button
-				type="button"
-				className="site-nav-toggle site-quiet"
-				onClick={() => setMenuOpen((open) => !open)}
-				aria-expanded={menuOpen}
-				aria-controls="site-nav-menu"
-				aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-			>
-				{menuOpen ? <FiX size={20} aria-hidden="true" /> : <FiMenu size={20} aria-hidden="true" />}
-			</button>
-			<nav id="site-nav-menu" className={menuOpen ? 'site-nav--open' : undefined}>
-				<Link to="/apps" className="site-quiet" onClick={() => setMenuOpen(false)}>
-					{t('nav.apps')}
+		<header ref={headerRef} className="site-top-wrap">
+			<div className="site-top site-w">
+				<Link to="/" className="site-quiet font-bold">
+					Rodo
 				</Link>
-				<Link to="/career" className="site-quiet" onClick={() => setMenuOpen(false)}>
-					{t('nav.career')}
-				</Link>
-				<Link to="/list100" className="site-quiet" onClick={() => setMenuOpen(false)}>
-					{t('nav.list100')}
-				</Link>
-				<button type="button" onClick={handleContact} className="site-quiet site-nav__contact">
-					{t('nav.contact')}
+				<button
+					type="button"
+					className="site-nav-toggle site-quiet"
+					onClick={() => setMenuOpen((open) => !open)}
+					aria-expanded={menuOpen}
+					aria-controls="site-nav-menu"
+					aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+				>
+					{menuOpen ? <FiX size={20} aria-hidden="true" /> : <FiMenu size={20} aria-hidden="true" />}
 				</button>
-				<span className="site-nav-menu__controls">
-					<LanguageSwitcher className="site-quiet site-nav__lang" />
-					<ThemeToggle className="site-quiet site-nav__theme inline-flex items-center" />
-				</span>
-			</nav>
-		</div>
+				<nav id="site-nav-menu" className={menuOpen ? 'site-nav--open' : undefined}>
+					<Link to="/apps" className="site-quiet" onClick={() => setMenuOpen(false)}>
+						{t('nav.apps')}
+					</Link>
+					<Link to="/career" className="site-quiet" onClick={() => setMenuOpen(false)}>
+						{t('nav.career')}
+					</Link>
+					<Link to="/list100" className="site-quiet" onClick={() => setMenuOpen(false)}>
+						{t('nav.list100')}
+					</Link>
+					<button type="button" onClick={handleContact} className="site-quiet site-nav__contact">
+						{t('nav.contact')}
+					</button>
+					<span className="site-nav-menu__controls">
+						<LanguageSwitcher className="site-quiet site-nav__lang" />
+						<ThemeToggle className="site-quiet site-nav__theme inline-flex items-center" />
+					</span>
+				</nav>
+			</div>
+		</header>
 	)
 }
 

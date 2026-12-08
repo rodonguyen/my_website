@@ -10,6 +10,8 @@
   --page-rule: #d9d5cc;
   --ink: #1a1a1a;
   --timeline-axis: color-mix(in srgb, var(--ink) 10%, var(--page-rule));
+  --nav-bg: rgba(243, 241, 236, 0.86);
+  --contact-highlight-bg: rgba(216, 67, 43, 0.15);
 }
 
 /* Dark: follows the system unless the nav toggle pinned a theme on <html data-theme>. */
@@ -25,6 +27,8 @@
     --card-border-hover: #45433f;
     --page-rule: #2a2926;
     --ink: #d8d6cf;
+    --nav-bg: rgba(15, 15, 14, 0.86);
+    --contact-highlight-bg: rgba(255, 98, 71, 0.18);
   }
 }
 
@@ -39,4 +43,6 @@
   --card-border-hover: #45433f;
   --page-rule: #2a2926;
   --ink: #d8d6cf;
+  --nav-bg: rgba(15, 15, 14, 0.86);
+  --contact-highlight-bg: rgba(255, 98, 71, 0.18);
 }
