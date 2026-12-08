@@ -4,27 +4,29 @@ import type { IconType } from 'react-icons'
 import { Trans, useTranslation } from 'react-i18next'
 import substackPosts from 'virtual:substack-posts'
 import portrait from '../assets/home/portrait.jpg'
+import {
+	FEATURED_YOUTUBE_VIDEO_ID,
+	INSTAGRAM_HREF,
+	LLM_AGENTS_HREF,
+	LUCIUS_HREF,
+	PAPER_HREF,
+	PARKING_HREF,
+	SUBSTACK_HREF,
+	VINIKEY_HREF,
+	YOUTUBE_HREF
+} from '../data/links'
 import { mediaPosts } from '../data/mediaPosts'
+import { selectedWork } from '../data/projects'
 import type { MediaPlatform } from '../data/types'
-import { changeWindowTitle, Hyperlink } from '../utils/utils'
-import { INSTAGRAM_HREF, SUBSTACK_HREF, YOUTUBE_HREF } from '../components/SocialIcons'
+import { usePageTitle } from '../hooks/useDocumentTitle'
+import { formatMonth, Hyperlink } from '../utils/utils'
+import { externalSiteLink, SiteLink } from '../components/SiteLink'
 import posthog from '../posthog'
 import { RevealGroup, RevealWord } from '../components/Reveal'
 
-const LLM_AGENTS_HREF = 'https://lnkd.in/p/ggtihNzi'
-const PAPER_HREF = 'https://arxiv.org/abs/2609.08599'
-const PARKING_HREF = 'https://brisbane-parking-finder.netlify.app/'
-const VINIKEY_HREF = 'https://plugins.omarchy.org/plugin.html?id=rodonguyen.vinikey'
-const LUCIUS_HREF = 'https://lucius.capital/'
-const YOUTUBE_VIDEO_ID = 'x8ZmhqwKTFY'
+type TilePlatform = MediaPlatform | 'youtube'
 
-const selectedWork = [
-	{ key: 'paper', to: '/ickg26' },
-	{ key: 'lucius', href: LUCIUS_HREF },
-	{ key: 'parking', href: PARKING_HREF }
-]
-
-const platformIcons: Record<MediaPlatform | 'youtube', { Icon: IconType; label: string }> = {
+const platformIcons: Record<TilePlatform, { Icon: IconType; label: string }> = {
 	youtube: { Icon: FaYoutube, label: 'YouTube' },
 	linkedin: { Icon: FaLinkedin, label: 'LinkedIn' },
 	x: { Icon: FaXTwitter, label: 'X' },
@@ -33,7 +35,7 @@ const platformIcons: Record<MediaPlatform | 'youtube', { Icon: IconType; label: 
 }
 
 /** Small corner badge naming where a Rodo Land tile links to. */
-const PlatformBadge = ({ platform }: { platform: keyof typeof platformIcons }) => {
+const PlatformBadge = ({ platform }: { platform: TilePlatform }) => {
 	const { Icon, label } = platformIcons[platform]
 	return (
 		<span className={`home-photos__badge home-photos__badge--${platform}`} title={label}>
@@ -43,17 +45,9 @@ const PlatformBadge = ({ platform }: { platform: keyof typeof platformIcons }) =
 	)
 }
 
-const formatMonth = (isoDate: string, locale: string) => {
-	const date = new Date(isoDate)
-	if (Number.isNaN(date.getTime())) return isoDate
-	return date.toLocaleDateString(locale, { month: 'short', year: 'numeric' })
-}
-
 const Home = () => {
 	const { t, i18n } = useTranslation()
-	changeWindowTitle(window.location.pathname)
-
-	const ext = (href: string) => <Hyperlink href={href} className="site-link" />
+	usePageTitle('/')
 
 	return (
 		<div className="home site-w">
@@ -74,18 +68,18 @@ const Home = () => {
 
 			<RevealGroup as="section">
 				<p className="reveal">
-					<Trans i18nKey="home.intro1" components={{ agentsLink: ext(LLM_AGENTS_HREF) }} />
+					<Trans i18nKey="home.intro1" components={{ agentsLink: externalSiteLink(LLM_AGENTS_HREF) }} />
 				</p>
 				<p className="reveal">
-					<Trans i18nKey="home.intro2" components={{ oneLink: ext(PAPER_HREF) }} />
+					<Trans i18nKey="home.intro2" components={{ oneLink: externalSiteLink(PAPER_HREF) }} />
 				</p>
 				<p className="reveal">
 					<Trans
 						i18nKey="home.intro3"
 						components={{
-							parkingLink: ext(PARKING_HREF),
-							vinikeyLink: ext(VINIKEY_HREF),
-							luciusLink: ext(LUCIUS_HREF)
+							parkingLink: externalSiteLink(PARKING_HREF),
+							vinikeyLink: externalSiteLink(VINIKEY_HREF),
+							luciusLink: externalSiteLink(LUCIUS_HREF)
 						}}
 					/>
 				</p>
@@ -94,9 +88,9 @@ const Home = () => {
 						i18nKey="home.intro4"
 						components={{
 							dreamLink: <Link to="/list100" className="site-link" />,
-							substackLink: ext(SUBSTACK_HREF),
-							instaLink: ext(INSTAGRAM_HREF),
-							youtubeLink: ext(YOUTUBE_HREF)
+							substackLink: externalSiteLink(SUBSTACK_HREF),
+							instaLink: externalSiteLink(INSTAGRAM_HREF),
+							youtubeLink: externalSiteLink(YOUTUBE_HREF)
 						}}
 					/>
 				</p>
@@ -109,18 +103,15 @@ const Home = () => {
 						const label = t(`home.work.${item.key}`)
 						return (
 							<li key={item.key} className="reveal">
-								{item.to ? (
-									<Link to={item.to} className="site-link">
-										{label}
-									</Link>
+								{item.to !== undefined ? (
+									<SiteLink to={item.to}>{label}</SiteLink>
 								) : (
-									<Hyperlink
+									<SiteLink
 										href={item.href}
-										className="site-link"
 										onClick={() => posthog.capture('project_opened', { project: item.key, link_type: 'live' })}
 									>
 										{label}
-									</Hyperlink>
+									</SiteLink>
 								)}{' '}
 								<span className="soft">— {t(`home.work.${item.key}Note`)}</span>
 							</li>
@@ -156,13 +147,13 @@ const Home = () => {
 				<h2 className="reveal">{t('home.rodoLand')}</h2>
 				<div className="home-photos">
 					<Hyperlink
-						href={`https://www.youtube.com/watch?v=${YOUTUBE_VIDEO_ID}`}
+						href={`https://www.youtube.com/watch?v=${FEATURED_YOUTUBE_VIDEO_ID}`}
 						className="home-photos__wide reveal"
 						title={t('home.videoTitle')}
 						onClick={() => posthog.capture('featured_video_opened')}
 					>
 						<img
-							src={`https://i.ytimg.com/vi/${YOUTUBE_VIDEO_ID}/maxresdefault.jpg`}
+							src={`https://i.ytimg.com/vi/${FEATURED_YOUTUBE_VIDEO_ID}/maxresdefault.jpg`}
 							alt={t('home.videoTitle')}
 							loading="lazy"
 							width={1280}

@@ -1,0 +1,132 @@
+.home {
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.home-hero {
+  /*
+   * The portrait sits flush right at --photo of the column. The name is sized so that a 45% portrait's
+   * left edge cuts through the middle of the last "n" of "Nguyen" (about 3.03 font-sizes into the word).
+   * A wider portrait (phones) just overlaps more of the name.
+   */
+  --photo: 45cqi;
+  container-type: inline-size;
+  display: grid;
+  align-items: end;
+  padding: 32px 0 64px;
+}
+
+/* Phones: a bigger portrait, half the column, overlapping more of the name. */
+@media (max-width: 600px) {
+  .home-hero {
+    --photo: 50cqi;
+  }
+}
+
+.home-hero img {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  width: var(--photo);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 15%;
+}
+
+.home-hero__name {
+  grid-column: 1;
+  grid-row: 1;
+  position: relative;
+  color: var(--fg);
+  font-size: calc(55cqi / 3.03);
+  line-height: 0.85;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+  padding-bottom: 4px;
+}
+
+/* Clip the copy to exactly the portrait's area, so only the part over the photo turns red. */
+.home-hero__name--over {
+  color: var(--accent);
+  clip-path: inset(0 0 0 calc(100cqi - var(--photo)));
+}
+
+.home p {
+  margin-bottom: 1.1em;
+}
+
+.home h2 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 72px 0 14px;
+}
+
+.home li {
+  padding: 6px 0;
+}
+
+.home .soft {
+  color: var(--soft);
+}
+
+.home-photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.home-photos a {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+}
+
+.home-photos a.home-photos__wide img {
+  object-position: 62% center;
+}
+
+.home-photos img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.home-photos__badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 16px;
+  color: #111;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+}
+
+.home-photos__badge--youtube {
+  color: #ff0033;
+}
+
+.home-photos__badge--linkedin {
+  color: #0a66c2;
+}
+
+.home-photos__badge--instagram {
+  color: #e1306c;
+}
+
+.home-photos a:hover img {
+  transform: scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-photos img {
+    transition: none;
+  }
+}

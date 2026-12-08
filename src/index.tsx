@@ -4,5 +4,9 @@ import './stylesheets/index.css'
 import './i18n/config'
 import './posthog'
 
-const root = ReactDOM.createRoot(document.getElementById('root')!)
-root.render(<App />)
+const rootElement = document.getElementById('root')
+if (!rootElement) {
+	throw new Error('Root element #root not found')
+}
+
+ReactDOM.createRoot(rootElement).render(<App />)

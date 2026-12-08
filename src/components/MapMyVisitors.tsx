@@ -4,10 +4,11 @@ import MapLoading from './MapLoading'
 const MAP_SCRIPT_ID = 'mapmyvisitors'
 const MAP_WIDGET_ID = 'mapmyvisitors-widget'
 const MAP_WIDTH = 630
-const MAP_SRC =
-	`https://mapmyvisitors.com/map.js?cl=ffffff&w=${MAP_WIDTH}&t=tt&d=YJfmk2e1sVdI8BFKOiVS8BHhxCU8V8wXL9lbcL2DYTY&cmo=ff7777&co=006fbe`
+const LOAD_TIMEOUT_MS = 12000
+const POLL_INTERVAL_MS = 100
+const MAP_SRC = `https://mapmyvisitors.com/map.js?cl=ffffff&w=${MAP_WIDTH}&t=tt&d=YJfmk2e1sVdI8BFKOiVS8BHhxCU8V8wXL9lbcL2DYTY&cmo=ff7777&co=006fbe`
 
-const widgetReady = (host: HTMLElement) =>
+const isWidgetReady = (host: HTMLElement): boolean =>
 	Boolean(document.getElementById(MAP_WIDGET_ID) || host.querySelector('iframe, canvas'))
 
 const MapMyVisitors = () => {
@@ -19,39 +20,60 @@ const MapMyVisitors = () => {
 		if (!host) return
 
 		let cancelled = false
+		let intervalId: number | undefined
+		let timeoutId: number | undefined
+		let observer: MutationObserver | undefined
+
+		const stopWatching = () => {
+			if (intervalId !== undefined) window.clearInterval(intervalId)
+			if (timeoutId !== undefined) window.clearTimeout(timeoutId)
+			observer?.disconnect()
+		}
+
 		const reveal = () => {
+			stopWatching()
 			if (!cancelled) setReady(true)
 		}
 
-		let script = document.getElementById(MAP_SCRIPT_ID) as HTMLScriptElement | null
-		if (!script) {
-			script = document.createElement('script')
-			script.id = MAP_SCRIPT_ID
-			script.async = true
-			script.referrerPolicy = 'strict-origin-when-cross-origin'
-			script.src = MAP_SRC
-			script.onerror = reveal
-			host.appendChild(script)
+		const existingScript = document.getElementById(MAP_SCRIPT_ID)
+		let injectedScript: HTMLScriptElement | null = null
+		if (!existingScript) {
+			injectedScript = document.createElement('script')
+			injectedScript.id = MAP_SCRIPT_ID
+			injectedScript.async = true
+			injectedScript.referrerPolicy = 'strict-origin-when-cross-origin'
+			injectedScript.src = MAP_SRC
+			injectedScript.onerror = reveal
+			host.appendChild(injectedScript)
 		}
 
-		const tick = window.setInterval(() => {
-			if (widgetReady(host)) {
-				window.clearInterval(tick)
-				reveal()
-			}
-		}, 100)
-
-		const timeout = window.setTimeout(() => {
-			window.clearInterval(tick)
+		if (isWidgetReady(host)) {
 			reveal()
-		}, 12000)
+		} else {
+			if ('MutationObserver' in window) {
+				observer = new MutationObserver(() => {
+					if (isWidgetReady(host)) reveal()
+				})
+				observer.observe(host.parentElement ?? host, { childList: true, subtree: true })
+			}
+
+			intervalId = window.setInterval(() => {
+				if (isWidgetReady(host)) reveal()
+			}, POLL_INTERVAL_MS)
+
+			timeoutId = window.setTimeout(reveal, LOAD_TIMEOUT_MS)
+		}
 
 		return () => {
 			cancelled = true
-			window.clearInterval(tick)
-			window.clearTimeout(timeout)
+			stopWatching()
 			document.getElementById(MAP_WIDGET_ID)?.remove()
-			script?.remove()
+			if (injectedScript) {
+				injectedScript.onerror = null
+				injectedScript.remove()
+			} else {
+				existingScript?.remove()
+			}
 		}
 	}, [])
 

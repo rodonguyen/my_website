@@ -1,10 +1,10 @@
-import { changeWindowTitle } from '../utils/utils'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { usePageTitle } from '../hooks/useDocumentTitle'
 
 const NotFound = () => {
 	const { t } = useTranslation()
-	changeWindowTitle(t('errors.notFound'))
+	usePageTitle('/not-found')
 
 	return (
 		<div className="container flex flex-col mx-auto py-8">

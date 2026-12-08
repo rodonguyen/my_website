@@ -1,190 +1,124 @@
-import React, { useState, useEffect } from 'react'
-import { Hyperlink, changeWindowTitle } from '../utils/utils'
+import { type ChangeEvent, useEffect, useMemo, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import lifebarAnnotationImage from '../assets/apps/TimeIHaveLeft_Lifebar_annotation.jpg'
 import lifebarAnnotationImageVn from '../assets/apps/TimeIHaveLeft_Lifebar_annotation_vn.png'
-import './TimeIHaveLeft.css'
-import { useTranslation } from 'react-i18next'
+import { usePageTitle } from '../hooks/useDocumentTitle'
+import { calculateLifeExpectancyStats, DEFAULT_DOB_ISO, type TimeLeft } from '../utils/lifeExpectancy'
+import { Hyperlink } from '../utils/utils'
 import posthog from '../posthog'
+import './TimeIHaveLeft.css'
 
-interface TimeLeft {
-	years: number
-	months: number
-	days: number
+type TimeBreakdownProps = {
+	heading: string
+	time: TimeLeft
+	daysLabel: string
+	suffix?: string
+}
+
+const TimeBreakdown = ({ heading, time, daysLabel, suffix }: TimeBreakdownProps) => {
+	const { t } = useTranslation()
+
+	return (
+		<p>
+			{heading} <br />
+			<b>
+				~{time.years} {t('timeLeft.years')}
+			</b>{' '}
+			{t('timeLeft.or')} <br />
+			<b>
+				~{time.months} {t('timeLeft.months')}
+			</b>{' '}
+			{t('timeLeft.or')} <br />
+			<b>
+				~{time.days} {daysLabel}
+			</b>
+			{suffix ? ` ${suffix}` : null}
+		</p>
+	)
 }
 
 const TimeIHaveLeft = () => {
 	const { t, i18n } = useTranslation()
-	changeWindowTitle(window.location.pathname)
+	usePageTitle('/apps/timeihaveleft')
 
-	const [over100yoMessage, setOver100yoMessage] = useState('')
-	const [percentage, setPercentage] = useState('')
-	const [dob, setDob] = useState(new Date('2001-01-01'))
-	const [timeLeft, setTimeLeft] = useState<TimeLeft>({
-		years: 0,
-		months: 0,
-		days: 0
-	})
-	const [timeLeftMinus10Years, setTimeLeftMinus10Years] = useState<TimeLeft>({
-		years: 0,
-		months: 0,
-		days: 0
-	})
-	const currentDate = new Date()
-	const ASSUMED_LIFE_EXPECTANCY = 80
+	const [dob, setDob] = useState<Date>(() => new Date(DEFAULT_DOB_ISO))
+	const [referenceDate] = useState<Date>(() => new Date())
+	const [hasMounted, setHasMounted] = useState(false)
 
-	/** Add a fun message if current age is over 100 years old. */
-	const changeOver100Message = (monthsLeft: number) => {
-		const percentage = (1 - monthsLeft / (ASSUMED_LIFE_EXPECTANCY * 12)) * 100
+	useEffect(() => {
+		setHasMounted(true)
+	}, [])
 
-		if (percentage > 125) {
-			setOver100yoMessage(t('timeLeft.notHumanMessage'))
-		} else {
-			setOver100yoMessage('')
-		}
-	}
+	const stats = useMemo(() => calculateLifeExpectancyStats(dob, referenceDate), [dob, referenceDate])
 
-	const calculatePercentage = (monthsLeft: number): string => {
-		let percentage: number = (1 - monthsLeft / (ASSUMED_LIFE_EXPECTANCY * 12)) * 100
-		percentage = Math.max(0, percentage)
-		return percentage.toFixed(1)
-	}
-
-	const handleDobChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-		const newDob: Date = new Date(event.target.value)
+	const handleDobChange = (event: ChangeEvent<HTMLInputElement>) => {
+		const newDob = new Date(event.target.value)
+		if (Number.isNaN(newDob.getTime())) return
 		posthog.capture('life_expectancy_calculated')
 		setDob(newDob)
 	}
 
-	const calculateTotalMonths = (deathDate: Date, currentDate: Date): number => {
-		const differenceInMonths =
-			(deathDate.getFullYear() - currentDate.getFullYear()) * 12 + (deathDate.getMonth() - currentDate.getMonth())
-		return differenceInMonths
-	}
-
-	const calculateTimeLeft = () => {
-		// Calculate years, months, and days left
-		const yearsLeft = ASSUMED_LIFE_EXPECTANCY - (currentDate.getFullYear() - dob.getFullYear())
-
-		const deathDate = new Date(dob)
-		deathDate.setFullYear(dob.getFullYear() + ASSUMED_LIFE_EXPECTANCY)
-		const monthsLeft = calculateTotalMonths(deathDate, currentDate)
-
-		const differenceMs = deathDate.getTime() - currentDate.getTime() // Calculate the difference in milliseconds
-		const daysLeft = Math.floor(differenceMs / (1000 * 60 * 60 * 24))
-
-		// Calculate % used
-		const tempPercentage = calculatePercentage(monthsLeft)
-		setPercentage(tempPercentage + '%')
-
-		// Adjust the progress bar's width to reflect % used
-		const progressBar = document.getElementById('life-progress')!
-		progressBar.style.width = `${tempPercentage}%`
-
-		changeOver100Message(monthsLeft)
-		setTimeLeft({ years: yearsLeft, months: monthsLeft, days: daysLeft })
-	}
-
-	const calculateTimeLeftMinus10Years = () => {
-		const yearsLeft = ASSUMED_LIFE_EXPECTANCY - 10 - (currentDate.getFullYear() - dob.getFullYear())
-
-		const deathDate = new Date(dob)
-		deathDate.setFullYear(dob.getFullYear() + (ASSUMED_LIFE_EXPECTANCY - 10))
-		const monthsLeft = calculateTotalMonths(deathDate, currentDate)
-
-		const differenceMs = deathDate.getTime() - currentDate.getTime()
-		const daysLeft = Math.floor(differenceMs / (1000 * 60 * 60 * 24))
-
-		setTimeLeftMinus10Years({ years: yearsLeft, months: monthsLeft, days: daysLeft })
-	}
-
-	useEffect(() => {
-		calculateTimeLeft()
-		calculateTimeLeftMinus10Years()
-		// eslint-disable-next-line
-	}, [dob])
+	const isVietnamese = i18n.language.startsWith('vi')
+	const annotationSrc = isVietnamese ? lifebarAnnotationImageVn : lifebarAnnotationImage
+	const annotationAlt = isVietnamese ? 'Life bar annotations in Vietnamese' : 'Life bar annotations'
 
 	return (
 		<div className="container py-8">
 			<h1 className="h1 text-center">{t('timeLeft.pageTitle')}</h1>
 			<label htmlFor="dob">{t('timeLeft.dobLabel')}</label>
-			<br></br>
+			<br />
 			<div className="flex justify-center">
 				<input
+					id="dob"
 					type="date"
 					name="dob"
 					className="input w-40 my-2"
 					title="Select your date of birth"
 					min="1900-01-01"
 					max="2100-01-01"
-					defaultValue="2001-01-01"
+					defaultValue={DEFAULT_DOB_ISO}
 					onChange={handleDobChange}
 					required
 				/>
 			</div>
-			<>
-				<p>{t('timeLeft.assumption')}</p>
-				<p>
-					{t('timeLeft.timeLeftLabel')} <br />
-					<b>
-						~{timeLeft.years} {t('timeLeft.years')}
-					</b>{' '}
-					{t('timeLeft.or')} <br />
-					<b>
-						~{timeLeft.months} {t('timeLeft.months')}
-					</b>{' '}
-					{t('timeLeft.or')} <br />
-					<b>
-						~{timeLeft.days} {t('timeLeft.days')}{' '}
-					</b>{' '}
-					{over100yoMessage}
-				</p>
-				<p>
-					{t('timeLeft.minusLast10')} <br />
-					<b>
-						~{timeLeftMinus10Years.years} {t('timeLeft.years')}
-					</b>{' '}
-					{t('timeLeft.or')} <br />
-					<b>
-						~{timeLeftMinus10Years.months} {t('timeLeft.months')}
-					</b>{' '}
-					{t('timeLeft.or')} <br />
-					<b>
-						~{timeLeftMinus10Years.days} {t('timeLeft.daysLeft')}
-					</b>
-				</p>
-				<p>{t('timeLeft.newPerspective')} </p>
-				<br></br>
-				<p>{t('timeLeft.feelWorse')}</p>
-			</>
+			<p>{t('timeLeft.assumption')}</p>
+			<TimeBreakdown
+				heading={t('timeLeft.timeLeftLabel')}
+				time={stats.timeLeft}
+				daysLabel={t('timeLeft.days')}
+				suffix={stats.isOver100 ? t('timeLeft.notHumanMessage') : undefined}
+			/>
+			<TimeBreakdown
+				heading={t('timeLeft.minusLast10')}
+				time={stats.timeLeftMinus10Years}
+				daysLabel={t('timeLeft.daysLeft')}
+			/>
+			<p>{t('timeLeft.newPerspective')}</p>
+			<br />
+			<p>{t('timeLeft.feelWorse')}</p>
+
 			{/* Progress bar */}
 			<div className="w-[80%] mx-auto my-6 rounded-2xl">
-				{i18n.language.startsWith('vi') ? (
-					<img
-						className="lifebar-annotation rounded-t-xl"
-						src={lifebarAnnotationImageVn}
-						alt="Life bar annotations in Vietnamese"
-						width={1124}
-						height={287}
-						loading="lazy"
-						decoding="async"
-					/>
-				) : (
-					<img
-						className="lifebar-annotation rounded-t-xl"
-						src={lifebarAnnotationImage}
-						alt="Life bar annotations"
-						width={1124}
-						height={287}
-						loading="lazy"
-						decoding="async"
-					/>
-				)}
+				<img
+					className="lifebar-annotation rounded-t-xl"
+					src={annotationSrc}
+					alt={annotationAlt}
+					width={1124}
+					height={287}
+					loading="lazy"
+					decoding="async"
+				/>
 				<div className="bg-[#ffdebf] h-12 rounded-b-xl relative">
-					<div className="bg-[#4caf50] h-full rounded-bl-xl w-0 transition-all duration-1000" id="life-progress">
-						<div className="lifebar-text">{percentage}</div>
+					<div
+						className="bg-[#4caf50] h-full rounded-bl-xl w-0 transition-all duration-1000"
+						id="life-progress"
+						style={hasMounted ? { width: `${stats.percentage}%` } : undefined}
+					>
+						<div className="lifebar-text">{`${stats.percentage}%`}</div>
 					</div>
 				</div>
 			</div>
+
 			<h1>{t('timeLeft.resourcesTitle')}</h1>
 			<ul className="list-disc list-inside">
 				<li>

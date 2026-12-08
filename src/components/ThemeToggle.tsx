@@ -1,35 +1,28 @@
 import { useEffect, useState } from 'react'
 import { FiMoon, FiSun } from 'react-icons/fi'
 import posthog from '../posthog'
-
-type Theme = 'light' | 'dark'
-
-const STORAGE_KEY = 'theme'
-const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
-const systemTheme = (): Theme => (darkQuery().matches ? 'dark' : 'light')
-
-const pinnedTheme = (): Theme | null => {
-	try {
-		const value = localStorage.getItem(STORAGE_KEY)
-		return value === 'light' || value === 'dark' ? value : null
-	} catch {
-		return null
-	}
-}
+import {
+	applyTheme,
+	getDarkSchemeMediaQuery,
+	getPinnedTheme,
+	persistTheme,
+	resolveInitialTheme,
+	type Theme
+} from '../utils/theme'
 
 /**
  * index.html sets <html data-theme> before first paint (pinned choice, else the system's).
  * This keeps it in sync: it follows the system until the visitor picks a theme here.
  */
 const ThemeToggle = ({ className }: { className?: string }) => {
-	const [theme, setTheme] = useState<Theme>(() => pinnedTheme() ?? systemTheme())
+	const [theme, setTheme] = useState<Theme>(resolveInitialTheme)
 
 	useEffect(() => {
-		const query = darkQuery()
-		const onSystemChange = () => {
-			if (pinnedTheme()) return
-			const next = systemTheme()
-			document.documentElement.dataset.theme = next
+		const query = getDarkSchemeMediaQuery()
+		const onSystemChange = (event: MediaQueryListEvent) => {
+			if (getPinnedTheme()) return
+			const next: Theme = event.matches ? 'dark' : 'light'
+			applyTheme(next)
 			setTheme(next)
 		}
 		query.addEventListener('change', onSystemChange)
@@ -38,12 +31,8 @@ const ThemeToggle = ({ className }: { className?: string }) => {
 
 	const toggle = () => {
 		const next: Theme = theme === 'dark' ? 'light' : 'dark'
-		document.documentElement.dataset.theme = next
-		try {
-			localStorage.setItem(STORAGE_KEY, next)
-		} catch {
-			// Storage can be blocked; the toggle still works for this visit.
-		}
+		applyTheme(next)
+		persistTheme(next)
 		posthog.capture('theme_changed', { theme: next })
 		setTheme(next)
 	}
