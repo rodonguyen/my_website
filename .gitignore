@@ -1,5 +1,6 @@
 /bin 
 .env*
+!.env.example
 
 # dependencies
 /node_modules

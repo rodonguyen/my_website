@@ -1,10 +1,17 @@
 import { type AnchorHTMLAttributes } from 'react'
+import { ensureSafeRel, sanitizeHref } from './safeUrl'
 
 export const Hyperlink = ({
+	href,
 	target = '_blank',
 	rel = 'noopener noreferrer',
 	...props
-}: AnchorHTMLAttributes<HTMLAnchorElement>) => <a target={target} rel={rel} {...props} />
+}: AnchorHTMLAttributes<HTMLAnchorElement>) => {
+	const safeHref = sanitizeHref(href)
+	const safeRel = ensureSafeRel(target, rel)
+
+	return <a href={safeHref} target={target} rel={safeRel} {...props} />
+}
 
 export const changeWindowTitle = (path: string) => {
 	if (path === '/') {
