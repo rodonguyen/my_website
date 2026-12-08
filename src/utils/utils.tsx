@@ -9,6 +9,7 @@ const PAGE_TITLES: Readonly<Record<string, string>> = {
 	'/list100': 'List 100',
 	'/apps/timeihaveleft': 'Time I Have Left',
 	'/visitors': 'MapMyVisitors',
+	'/privacy': 'Privacy',
 	'/ickg26': 'ICKG 2026'
 }
 

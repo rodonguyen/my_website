@@ -7,7 +7,18 @@
   },
   "footer": {
     "visitors": "MapMyVisitors",
+    "privacy": "Privacy",
     "copyright": "© {{year}} Rodo."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "This site has no accounts and no forms. Two analytics tools record how it is used.",
+    "collectedTitle": "What is recorded",
+    "collected": "Google Analytics and PostHog receive the page you open, the links you click outside the menu, a description of your browser, and a rough location derived from your IP address. They keep an identifier in a cookie or in this browser so repeat visits can be counted together. Your theme and language stay on this device.",
+    "useTitle": "What I do with it",
+    "use": "I use it to see which writing, projects, and links people open. I do not sell it.",
+    "choicesTitle": "Your choices",
+    "choices": "You can block these tools in your browser, or read how <googleLink>Google</googleLink> and <posthogLink>PostHog</posthogLink> handle the data they receive. Questions go to <emailLink>{{email}}</emailLink>."
   },
   "errors": {
     "notFound": "Page Not Found...",

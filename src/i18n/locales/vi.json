@@ -7,7 +7,18 @@
   },
   "footer": {
     "visitors": "MapMyVisitors",
+    "privacy": "Quyền riêng tư",
     "copyright": "© {{year}} Rodo."
+  },
+  "privacy": {
+    "title": "Quyền riêng tư",
+    "lead": "Trang này không có tài khoản và không có form. Hai công cụ thống kê ghi lại cách trang được dùng.",
+    "collectedTitle": "Những gì được ghi",
+    "collected": "Google Analytics và PostHog nhận trang bạn mở, các link bạn bấm ngoài menu, mô tả trình duyệt, và vị trí tương đối suy ra từ địa chỉ IP. Chúng giữ một mã định danh trong cookie hoặc trong trình duyệt này để gom các lần ghé lại. Giao diện và ngôn ngữ chỉ nằm trên máy bạn.",
+    "useTitle": "Tôi dùng nó để làm gì",
+    "use": "Tôi dùng để xem bài viết, dự án, và link nào được mở. Tôi không bán dữ liệu này.",
+    "choicesTitle": "Lựa chọn của bạn",
+    "choices": "Bạn có thể chặn các công cụ này trong trình duyệt, hoặc đọc cách <googleLink>Google</googleLink> và <posthogLink>PostHog</posthogLink> xử lý dữ liệu họ nhận. Câu hỏi thì gửi <emailLink>{{email}}</emailLink>."
   },
   "errors": {
     "notFound": "Không tìm thấy trang...",

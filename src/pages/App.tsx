@@ -11,6 +11,7 @@ const NotFound = lazy(() => import('./NotFound'))
 const SideProjects = lazy(() => import('./SideProjects'))
 const Career = lazy(() => import('./Career'))
 const Visitors = lazy(() => import('./Visitors'))
+const Privacy = lazy(() => import('./Privacy'))
 const Ickg26 = lazy(() => import('./Ickg26'))
 
 function RouteFallback() {
@@ -63,6 +64,7 @@ function App() {
 						<Route path="apps/timeihaveleft" element={<TimeIHaveLeft />} />
 						<Route path="apps" element={<SideProjects />}></Route>
 						<Route path="visitors" element={<Visitors />} />
+						<Route path="privacy" element={<Privacy />} />
 						<Route path="ickg26" element={<Ickg26 />} />
 						<Route path="*" element={<NotFound />} />
 					</Route>

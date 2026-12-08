@@ -8,6 +8,7 @@ describe('utils', () => {
 			expect(getWindowTitle('/list100')).toBe('List 100')
 			expect(getWindowTitle('/apps/timeihaveleft')).toBe('Time I Have Left')
 			expect(getWindowTitle('/visitors')).toBe('MapMyVisitors')
+			expect(getWindowTitle('/privacy')).toBe('Privacy')
 			expect(getWindowTitle('/ickg26')).toBe('ICKG 2026')
 		})
 

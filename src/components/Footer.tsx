@@ -47,6 +47,10 @@ const Footer = ({ highlightKey = 0 }: { highlightKey?: number }) => {
 			</p>
 			<p className="soft">
 				{t('footer.copyright', { year })} ·{' '}
+				<Link to="/privacy" className="site-quiet">
+					{t('footer.privacy')}
+				</Link>
+				{' · '}
 				<Link to="/visitors" className="site-quiet">
 					{t('footer.visitors')}
 				</Link>
