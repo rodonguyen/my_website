@@ -178,6 +178,34 @@
       "kitchenhand": "Phụ bếp"
     }
   },
+  "askRodo": {
+    "title": "Hỏi Rodo",
+    "subtitle": "LLM cá nhân trên RTX 3080",
+    "open": "Mở chat Hỏi Rodo",
+    "close": "Đóng chat Hỏi Rodo",
+    "reset": "Xóa hội thoại",
+    "send": "Gửi tin nhắn",
+    "placeholder": "Hỏi về Rodo…",
+    "inputDisabled": "GPU đang ngủ…",
+    "statusOnline": "Online trên RTX 3080",
+    "statusSleeping": "Đang ngủ",
+    "statusChecking": "Đang kiểm tra…",
+    "sleepingNotice": "RTX 3080 của Rodo đang ngủ — email rodonguyendd@gmail.com hoặc quay lại sau nhé.",
+    "queued": "Đang xếp hàng trên GPU…",
+    "starters": {
+      "starterAiMl": "Nền tảng AI/ML của bạn thế nào?",
+      "starterProjects": "Kể về các dự án của bạn",
+      "starterGriffith": "Bạn đang nghiên cứu gì tại Griffith?",
+      "starterContact": "Làm sao để liên hệ với bạn?"
+    },
+    "errors": {
+      "rateLimited": "Quá nhiều yêu cầu — vui lòng đợi một chút rồi thử lại.",
+      "messageTooLong": "Tin nhắn quá dài. Hãy hỏi ngắn hơn một chút.",
+      "serverUnavailable": "Hỏi Rodo hiện không khả dụng. Vui lòng thử lại sau.",
+      "requestFailed": "Có lỗi xảy ra. Vui lòng thử lại.",
+      "aborted": "Đã hủy yêu cầu."
+    }
+  },
   "timeLeft": {
     "pageTitle": "Thời gian còn lại của bạn",
     "dobLabel": "Ngày sinh của bạn:",

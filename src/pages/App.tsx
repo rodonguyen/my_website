@@ -12,6 +12,7 @@ const SideProjects = lazy(() => import('./SideProjects'))
 const Career = lazy(() => import('./Career'))
 const Visitors = lazy(() => import('./Visitors'))
 const Ickg26 = lazy(() => import('./Ickg26'))
+const AskRodo = lazy(() => import('../components/AskRodo'))
 
 function RouteFallback() {
 	return (
@@ -46,6 +47,9 @@ function AppShell() {
 				</div>
 				<Footer highlightKey={contactHighlightKey} />
 			</div>
+			<Suspense fallback={null}>
+				<AskRodo />
+			</Suspense>
 		</div>
 	)
 }

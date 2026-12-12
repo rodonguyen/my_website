@@ -178,6 +178,34 @@
       "kitchenhand": "Kitchenhand"
     }
   },
+  "askRodo": {
+    "title": "Ask Rodo",
+    "subtitle": "Personal LLM on an RTX 3080",
+    "open": "Open Ask Rodo chat",
+    "close": "Close Ask Rodo chat",
+    "reset": "Clear chat",
+    "send": "Send message",
+    "placeholder": "Ask about Rodo…",
+    "inputDisabled": "GPU is sleeping…",
+    "statusOnline": "Online on RTX 3080",
+    "statusSleeping": "Sleeping",
+    "statusChecking": "Checking…",
+    "sleepingNotice": "Rodo's RTX 3080 is sleeping right now — email rodonguyendd@gmail.com or check back later.",
+    "queued": "Queued on GPU…",
+    "starters": {
+      "starterAiMl": "What's your AI/ML background?",
+      "starterProjects": "Tell me about your projects",
+      "starterGriffith": "What are you researching at Griffith?",
+      "starterContact": "How can I contact you?"
+    },
+    "errors": {
+      "rateLimited": "Too many requests — please wait a moment and try again.",
+      "messageTooLong": "That message is too long. Try a shorter question.",
+      "serverUnavailable": "Ask Rodo is unavailable right now. Please try again later.",
+      "requestFailed": "Something went wrong. Please try again.",
+      "aborted": "Request cancelled."
+    }
+  },
   "timeLeft": {
     "pageTitle": "Time I Have Left",
     "dobLabel": "Your date of birth:",
