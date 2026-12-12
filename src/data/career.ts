@@ -46,7 +46,7 @@ export const careerEntries: readonly CareerEntry[] = [
 		roles: [
 			{
 				positionKey: 'devEngineer',
-				organization: { name: 'Griffith University', href: 'https://codify.com/' },
+				organization: { name: 'Griffith University', href: 'https://www.griffith.edu.au/' },
 				showResumeDownload: true
 			},
 			{
